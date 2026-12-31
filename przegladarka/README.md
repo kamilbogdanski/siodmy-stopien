@@ -82,5 +82,5 @@ npm test
 
 - Postacie i ruch: Microsoft Rocketbox Avatar Library, MIT (`postacie/LICENCJA-Microsoft-Rocketbox.md`).
 - Czcionki Bodoni Moda, Literata i Courier Prime: OFL (`grafika/czcionki/`).
-- Głosy: wygenerowane komputerowo modelem Supertonic 3 (Supertone), OpenRAIL-M.
+- Głosy: wygenerowane komputerowo modelem Chatterbox Multilingual (Resemble AI), MIT. Wzorce barwy głosu: Supertonic 3 (Supertone), OpenRAIL-M.
 - Informacje z `silnik/licencje.html` trafiają do złożonej gry i mają w niej zostać.

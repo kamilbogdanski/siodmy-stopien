@@ -95,5 +95,5 @@ Mysz: idź, obejrzyj, porozmawiaj. Przeciągnięcie przesuwa widok, kółko przy
 
 - Postacie i ruch: Microsoft Rocketbox Avatar Library, licencja MIT (`postacie/LICENCJA-Microsoft-Rocketbox.md`).
 - Czcionki: Bodoni Moda, Literata i Courier Prime, licencja OFL (`grafika/czcionki/`).
-- Głosy: wygenerowane komputerowo modelem Supertonic 3 firmy Supertone, licencja OpenRAIL-M. Warto zostawić w grze informację, że to głosy syntetyczne.
+- Głosy: wygenerowane komputerowo modelem Chatterbox Multilingual firmy Resemble AI, licencja MIT. Wzorce barwy głosu: Supertonic 3 firmy Supertone, licencja OpenRAIL-M. Warto zostawić w grze informację, że to głosy syntetyczne.
 - Silnik: Godot, licencja MIT.

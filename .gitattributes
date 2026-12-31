@@ -11,3 +11,4 @@
 *.exr binary
 *.npz binary
 *.jpg binary
+*.wav binary
