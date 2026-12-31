@@ -1,0 +1,99 @@
+# Rozmowy z postacią: lena
+# Zasady zapisu są w fabula/CZYTAJ.md. Kto wywołuje dany fragment, widać w pliku lena.gd obok.
+
+[bar]
+T: Wolne?
+L: Nie.
+-: Miała turkusowe włosy i herbatę, której nawet nie ruszyła. Przyglądała się mojemu kapeluszowi.
+L: Zawsze pan tak stoi? Z ręką w kieszeni?
+T: Chyba tak. A co?
+L: Nic. Ktoś, kogo znałam, też tak stał. Niech pan pogada z Brunem. Będzie mówił, że nic nie wie, ale to nieprawda.
+
+[biuro]
+-: To była ta dziewczyna z baru. Stała przy moim biurku i trzymała rękę na oparciu fotela.
+L: Szybko panu poszło. Jemu też zawsze szło szybko.
+T: To pani nagrała się na sekretarkę.
+L: Tak. Zmieniłam głos, żeby pan nie pytał. Ten człowiek ze schodów to był mój tata.
+T: Nazwisko w aktach jest zamalowane.
+L: Ja je zamalowałam. Bałam się, że jak pan je zobaczy, to się pan wycofa.
+
+[odp_a]
+L: Niech pan pojedzie do archiwum, jest otwarte do rana. Ja tego nie umiem powiedzieć na głos.
+
+[odp_b]
+L: Nie kłamię. Po prostu nie mówię panu wszystkiego. On też tak miał.
+
+[odp_c]
+-: Przez chwilę wyglądała, jakby miała się rozpłakać.
+L: Dziękuję. Nawet pan nie wie, jak dziwnie to słyszeć akurat od pana.
+
+[karta]
+L: Karta działa tylko w nocy. Potrzebne będą karta wyjazdu z siedemnastego i raport. I niech pan obejrzy trzecią tubę.
+L: Tylko niech się pan na mnie za nią nie złości.
+
+[tuba]
+T: Widziałem trzecią tubę, Leno.
+L: Wiem.
+L: Zrobili mu skan na schodach i schowali do archiwum. Leżał tam siedem lat. Są w nim jego ostatnie minuty, ale nikt nie umiał ich odczytać. Tylko on sam by umiał.
+T: Więc go obudziłaś, wynajęłaś mu biuro i kazałaś szukać mordercy.
+L: Pana obudziłam. Myślałam, że to będzie jak odtworzenie nagrania. A potem wszedł pan do baru i zamówił herbatę z dwiema kostkami.
+
+[odp_n]
+L: Wiem. Ale tylko pan pamięta, co on wtedy czuł.
+
+[odp_r]
+-: Zaśmiała się i zaraz zakryła usta ręką.
+L: Sam ten dzwonek odkręcił. Mówił, że jak trzeba, to mam krzyczeć.
+
+[odp_m]
+-: Staliśmy tak chwilę i żadne z nas nic nie mówiło.
+
+[wera]
+L: Widziałam pana z Werą Halską.
+T: Zna ją pani?
+L: Tylko perfumy. Tata czasem nimi pachniał, jak wracał późno. Mówił, że to z windy.
+
+[kaseta]
+L: Kaseta? Bruno miał ją przez cały ten czas? Magnetofon jest u Morawskiej.
+
+[po_wyznaniu]
+L: Pójdę na te schody z panem. Siedem lat je omijałam.
+
+[uwaga]
+L: Halski zawsze ma przygotowaną jakąś umowę. Niech pan uważa, co podpisuje.
+
+[sadowa]
+-: W mieszkaniu była Lena. Stała przy stole, jeszcze w płaszczu.
+L: Skąd pan ma klucze?
+T: Z komisariatu. Leżały w depozycie.
+L: Nikt mi nie powiedział, że tam są. Jakiś policjant wtedy zadzwonił, ale nic nie powiedział i się rozłączył.
+L: Po śmierci taty zabrała mnie ciotka. Ale czynsz płacimy do dziś. Nie umiem tego mieszkania oddać.
+
+[sadowa_bilety]
+T: Wiedziała pani, że mieliście wyjechać?
+L: Tak, nad morze. Tata obiecał. Tylko nie wiem, po co kupił trzy bilety.
+-: Domyślałem się, ale nic jej nie powiedziałem.
+
+[sadowa_k]
+L: To przy oknie. Kiwał się na nim, aż się całe rozchwiało.
+-: Właśnie na nim trzymałem rękę.
+
+[sadowa_h]
+-: Wyjąłem czajnik z szafki, a herbatę z puszki po kawie.
+L: Skąd pan wiedział, że jest w puszce po kawie?
+T: Nie wiem. Tak jakoś.
+-: Wypiliśmy tę herbatę prawie bez słowa. Ale było miło.
+
+[sadowa_s]
+L: Wiem. Ciotka też mi to mówi.
+L: Ale nowi lokatorzy zamalują te kreski na framudze. A tylko tyle mi po nim zostało.
+
+[sadowa_wie]
+L: Jak pan będzie wychodził, trzeba mocno pociągnąć drzwi, bo się zacinają.
+T: Tak, pamiętam.
+L: No tak. Pan przecież pamięta.
+
+[sadowa_nie]
+L: Jak pan będzie wychodził, trzeba mocno pociągnąć drzwi, bo się zacinają.
+T: Już zauważyłem.
+-: Popatrzyła na mnie uważnie, ale nic więcej nie powiedziała.

@@ -1,0 +1,29 @@
+# Miejsce: schody
+# Zasady zapisu są w fabula/CZYTAJ.md. Kto wywołuje dany fragment, widać w pliku schody.gd obok.
+
+[intro]
+-: To tutaj. Czwarte piętro, wyżej piąte. Spadł gdzieś pomiędzy.
+-: Minęło siedem lat, a kredę na półpiętrze dalej widać.
+
+[bezpieczniki]
+-: Przy awarii bezpieczniki byłyby spalone. A te są całe. Ktoś po prostu opuścił dźwignię.
+-: Czwarte i piąte piętro mają osobną. Trzeba było wiedzieć, którą wybrać.
+
+[obrys]
+-: Leżał twarzą do okna. Stąd widać dach naprzeciwko i kawałek nieba.
+-: {wiem:ja|Położyłem dłoń w obrysie dłoni. Pasowała co do milimetra.|Przyłożyłem but do obrysu. Ten sam rozmiar. No cóż, popularny.}
+
+[porecz]
+-: Kto się potknie, łapie poręcz z góry. A te rysy są od spodu, od zewnątrz.
+-: On już wisiał za barierką i próbował się utrzymać. Nie udało mu się.
+
+[spinka]
+-: To jest ten stopień, który skrzypi. W szparze pod nim leżała spinka do mankietu.
+-: Ma znak firmy Pamięć. Ktoś ją tu zgubił i chyba nawet nie zauważył.
+
+[winda]
+-: Winda jest na osobnym obwodzie. Dlatego świeciła się wtedy, kiedy na klatce było ciemno.
+
+[rekawiczka]
+-: Za listwą przy drzwiach windy utknęła rękawiczka. Damska, z cienkiej skóry, droga.
+-: Palce ma szare od kurzu. Reszta jest czysta. Ktoś dotknął w niej tylko jednej rzeczy.

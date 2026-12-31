@@ -1,0 +1,11 @@
+.godot/
+*.exe
+*.pck
+*.zip
+*.app
+*.dmg
+.DS_Store
+*.tmp
+gotowe/
+node_modules/
+__pycache__/

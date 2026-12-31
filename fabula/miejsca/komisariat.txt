@@ -1,0 +1,52 @@
+# Miejsce: komisariat
+# Zasady zapisu są w fabula/CZYTAJ.md. Kto wywołuje dany fragment, widać w pliku komisariat.gd obok.
+
+[intro]
+-: Na komisariacie był tylko dyżurny. Pachniało starą kawą i mokrymi płaszczami.
+
+[dyzur]
+-: Na ladzie leżała dzisiejsza książka dyżurów, a pod ladą stały starsze.
+-: Dyżurny poszedł nastawić wodę na herbatę, więc wyjąłem tę sprzed siedmiu lat.
+
+[dyzur_po]
+-: Wpisali awarię światła, zanim ktokolwiek tam pojechał.
+-: Czyli skąd o niej wiedzieli? Od Halskiego, przez telefon.
+
+[depozyt_nie]
+P: Do depozytu tylko dyżurny.
+-: Nawet nie podniósł głowy. Na jednej z szuflad widziałem numer 114.
+
+[depozyt]
+-: W szufladzie 114 leżała tylko jedna koperta. Przez siedem lat nikt po nią nie przyszedł.
+
+[depozyt_po]
+-: Sadowa 12, mieszkanie 3. Mogę tam pojechać.
+-: {wiem:ja|Znam ten adres. To znaczy on go znał. Mieszkał tam z Leną.|Ten adres z czymś mi się kojarzył, tylko nie wiedziałem z czym.}
+
+[telefon_wie]
+-: Na ten telefon zadzwonił wtedy Halski.
+-: Dyżurny odebrał, zapisał i nikogo o nic nie zapytał.
+
+[telefon]
+-: Stary telefon z pękniętą słuchawką. Przez cały czas, kiedy tu stałem, ani razu nie zadzwonił.
+
+[listy]
+-: Dwa listy gończe. Za Kulawego Edka dają trzysta, za Cichego tylko pięćdziesiąt.
+-: Obok wisi stara klepsydra. Chyba nikt nie pamięta, żeby ją zdjąć.
+
+[zegar]
+-: Zegar stoi. Pokazuje za dwadzieścia pięć pierwsza.
+P: Zepsuł się dawno temu. Miałem go oddać do naprawy.
+-: {mam:dyzur|O tej godzinie zadzwonił Halski. Może to przypadek, ale dyżurny szybko zmienił temat.|Nie zapytałem, jak dawno.}
+
+[zdjecie]
+-: Dyrektor Halski i komendant podają sobie ręce. Pod spodem podpis, że Pamięć kupiła komisariatowi nowe radiowozy.
+-: {fakt:lena0|Lena mówiła, że on ma tu znajomych. Miała rację.|Hojny człowiek.}
+
+[cela]
+-: Na ścianie ktoś wydrapał kreski, po jednej za każdy dzień.
+-: {mam:porecz|Przypomniały mi się rysy na poręczy przy Nadbrzeżnej.|Naliczyłem jedenaście.}
+
+[lawka]
+-: Na tej ławce się czeka, kiedy ktoś nie wrócił do domu.
+-: {fakt:lena0|Ciekawe, czy Lena też tu wtedy siedziała. Miała czternaście lat.|Teraz nie czeka nikt.}

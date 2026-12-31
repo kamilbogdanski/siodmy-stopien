@@ -1,0 +1,70 @@
+# Miejsce: willa
+# Zasady zapisu są w fabula/CZYTAJ.md. Kto wywołuje dany fragment, widać w pliku willa.gd obok.
+
+[intro]
+-: Wera siedziała w barze, a Halski w pracy. W domu nie było nikogo, ale światła się paliły.
+-: Drzwi były otwarte. Pomyślałem, że Wera specjalnie ich nie zamknęła.
+
+[portret]
+-: Portret Wery, pewnie sprzed kilkunastu lat. Prawie się nie zmieniła.
+-: W kominku ktoś palił papiery. Został tylko kawałek listu z podpisem „Tomek”.
+
+[slub]
+-: Halski się uśmiecha, a Wera patrzy gdzieś w bok.
+-: Na ramce jest data ślubu, 12 czerwca. Dobrze wiedzieć.
+
+[sejf_pusty]
+-: W sejfie nic więcej nie ma. Obraz powiesiłem z powrotem.
+
+[sejf]
+-: Obraz wisiał krzywo, więc zajrzałem pod spód. Był tam sejf na cztery cyfry.
+-: Wera mówiła, że jej mąż nie umie niczego schować. Miała rację.
+
+[sejf_a]
+-: Nic z tego. Tej daty na pewno by tu nie ustawił.
+
+[sejf_b]
+-: Nie, jubileusz firmy to też nie to.
+
+[sejf_c]
+-: Otworzył się. {fakt:slub|Data ślubu. Prawie każdy tak robi.|Trochę zgadywałem. Dopiero potem zobaczyłem tę datę na zdjęciu ślubnym obok.}
+
+[czek]
+-: Pieniędzy w sejfie nie było, tylko ta książeczka, otwarta akurat na tej stronie.
+-: Wygląda na to, że Wera chciała, żebym ją znalazł.
+
+[toaletka]
+-: Szminka, perfumy, perły. Te same perfumy czułem, kiedy z nią rozmawiałem.
+-: W szufladzie na samym dnie leżała rękawiczka. Tylko jedna.
+
+[prawa_para]
+-: Prawa, z takiej samej skóry jak ta z windy. Lewą mam przy sobie.
+-: Dziwne, że jej nie wyrzuciła. Muszę je porównać na tablicy.
+
+[prawa]
+-: Czarna, na prawą rękę. Lewej nigdzie nie ma. Ciekawe, gdzie ją zgubiła.
+
+[fortepian]
+-: Zagrałem kawałek melodii, nawet nie patrząc w nuty.
+-: {wiem:ja|To Wera go tego nauczyła. Pamiętam, jak siedzieli tu razem.|Tylko że ja nigdy nie uczyłem się grać.}
+
+[telefon_juz]
+-: Drugi raz już nie zadzwonił.
+
+[telefon_nie]
+-: Dzwonił długo, w końcu przestał. Pewnie Halski sprawdzał, czy żona jest w domu.
+
+[telefon]
+H: Wera? Nareszcie. Spaliłaś te jego listy?
+H: Prosiłem cię o to siedem lat temu, a ty dalej je trzymałaś.
+-: Nic nie powiedziałem.
+H: Wera? Kto mówi?
+-: Rozłączył się. Ciekawe, czyje to były listy.
+
+[kieliszki]
+-: Dwa kieliszki, ale piła tylko jedna osoba. Na drugim nie ma śladu szminki.
+-: W barze też nalała dwa.
+
+[taras]
+-: Stąd widać całe miasto. Nadbrzeżna jest na dole, zaraz przy rzece.
+-: Halski od siedmiu lat codziennie patrzy na ten dom.

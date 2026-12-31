@@ -1,0 +1,15 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>Siódmy stopień</title>
+<meta name="claude:search" content="Siódmy stopień: detektywistyczna gra noir po polsku w przeglądarce. Gracz chodzi detektywem po nocnym mieście, zbiera dowody, przesłuchuje świadków i odtwarza noc wypadku na schodach. Izometryczne wnętrza, dziesięć zakończeń, dialogi można włączyć w wersji czytanej na głos.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#060507">
+<style>/*STYLE*/</style></head><body>
+<canvas id="c"></canvas><div id="vig"></div><div id="grain"></div><div id="hots"></div>
+<div id="hud"><div id="where"><b></b><span></span></div><div id="btns">
+<button class="ib" id="bF">Latarka</button><button class="ib" id="bB">Tablica<i></i></button><button class="ib" id="bN">Akta<i></i></button><button class="ib" id="bM">Mapa<i></i></button><button class="ib" id="bS">Dźwięk</button><button class="ib" data-glos>Głos</button></div></div>
+<div id="dlg"><img id="por" class="off" alt=""><div id="pan"><div id="who"></div><div id="pat"></div><div id="txt"></div><div id="ch"></div></div></div>
+<div class="scr" id="board"><header><h2>Tablica śledcza</h2><div class="row"><button class="x" id="bJ">Połącz</button><button class="x" data-c>Zamknij</button></div></header><div class="body"></div></div>
+<div class="scr" id="notes"><header><div class="tabs"><button data-t="d">Dowody</button><button data-t="o">Osoby</button><button data-t="c">Sprawa</button></div><button class="x" data-c>Zamknij</button></header><div class="body"></div></div>
+<div class="scr" id="map"><header><h2>Dokąd teraz?</h2><button class="x" data-c>Zamknij</button></header><div class="body"></div></div>
+<div class="scr" id="pick"><header><h2></h2><button class="x" data-c>Wróć</button></header><div class="body"></div></div>
+<div class="scr" id="end"></div>
+<div id="zoom"><div class="im"><img alt=""></div><h3></h3><p></p><button class="op go">Dalej</button></div><div id="toast"></div>
+<div id="title" class="gate"><canvas id="film"></canvas><div id="shade"></div><p id="gate">Kliknij, aby zacząć</p><button id="gG" data-glos data-l="Czytanie dialogów">Czytanie dialogów: <small>wyłączone</small></button><h1 id="logo" aria-label="Siódmy stopień"></h1><p id="cap" aria-live="polite"></p><button id="skip">Pomiń</button><nav id="menu"><button id="cont" style="display:none">Kontynuuj<small></small></button><button id="start" disabled><span>Nowe śledztwo</span></button><button id="mE">Zakończenia<small></small></button><button id="mH">Jak grać</button><button id="mF">Obejrzyj czołówkę</button><button id="mS">Dźwięk<small></small></button><button id="mG" data-glos>Czytanie dialogów<small></small></button></nav></div><div class="scr" id="mk"><header><h2></h2><button class="x" data-m>Zamknij</button></header><div class="body"></div></div><div id="fade"></div>

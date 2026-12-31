@@ -1,0 +1,60 @@
+# Miejsce: sadowa
+# Zasady zapisu są w fabula/CZYTAJ.md. Kto wywołuje dany fragment, widać w pliku sadowa.gd obok.
+
+[intro]
+-: Zamek się zacinał, więc pchnąłem drzwi ramieniem i puściły.
+-: Światło zapaliłem od razu, chociaż włącznik jest w dziwnym miejscu, za szafą.
+-: Dopiero wtedy pomyślałem, że przecież nigdy tu nie byłem.
+
+[kreski]
+-: Ktoś tu mierzył dziecko. Przy każdej kresce jest wiek.
+-: Ostatnia ma podpis „czternaście lat”. {fakt:lena0|Lena miała tyle, kiedy zginął jej tata.|Potem już nikt tego nie robił.}
+
+[walizka]
+-: Walizka była spakowana. Jego koszule, sweter dla dziewczynki, nowy kostium kąpielowy z metką.
+-: W bocznej kieszeni znalazłem kopertę z biletami.
+
+[walizka_po]
+-: Rano mieli jechać nad morze. On, jego córka i ktoś jeszcze.
+-: W jedną stronę, czyli nie zamierzał wracać.
+
+[lustro_nie]
+-: Zostawiłem je tak, jak było.
+
+[lustro_ja]
+-: Zobaczyłem w lustrze Tomasza Wolskiego. Codziennie się tu golił i wiązał krawat.
+-: Zasłoniłem je z powrotem.
+
+[lustro]
+-: Tylko ja, przemoczony i niewyspany.
+-: Miałem wrażenie, że już kiedyś stałem przed tym lustrem.
+
+[kubki]
+-: Dwa kubki, biały i czerwony. W białym zaschła herbata.
+-: Usiadłem na chwilę na krześle przy oknie. Od razu wiedziałem, że lekko się kiwa.
+
+[maszyna]
+-: W maszynie została kartka. „Szanowny Panie Prokuratorze” i dalej nic.
+-: {mam:tasma|Na taśmie mówił, że prokurator jeszcze nic nie ma. Zdążył napisać tylko tyle.|Chciał coś zgłosić, ale nie skończył.}
+
+[notes]
+-: Pod lampą leżał notes. Bez latarki bym go nie zauważył, bo ma taki sam kolor jak blat.
+
+[notes_po]
+-: Na końcu listy jest Marek, mąż Nadii. Nikt go nie zapytał, czy chce zostać echem.
+-: Wolski chciał jej o tym powiedzieć, ale nie zdążył.
+
+[rower]
+-: Czerwony rower dziecięcy. Na kierownicy brakuje dzwonka.
+-: {wiem:ja|To rower Leny. Pamiętam, jak ten dzwonek odkręcałem. To znaczy jak on odkręcał.|Ktoś go odkręcił, został po nim ślad.}
+
+[lozko]
+-: Dziecięce łóżko. Miś dalej leży na poduszce, a pościel jest równo zaścielona.
+
+[rysunki]
+-: Dwa rysunki z podpisem „Lena”. Ona i tata nad morzem.
+-: Nawet na plaży narysowała go w kapeluszu.
+
+[okno]
+-: Za oknem przystanek i stary kasztan. Zwykły widok.
+-: {wiem:ja|Stawał tu co rano i patrzył, czy Lena zdążyła na tramwaj.|Nie wiem czemu, ale zrobiło mi się smutno.}

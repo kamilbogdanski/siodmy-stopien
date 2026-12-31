@@ -1,0 +1,132 @@
+#hud {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  padding: calc(12px + var(--st)) 20px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  pointer-events: none;
+  z-index: 10;
+  transition: opacity 0.3s;
+  text-shadow:
+    0 1px 8px #000,
+    0 0 3px #000;
+}
+#where {
+  padding-top: 9px;
+  max-width: 46ch;
+}
+#where b {
+  display: block;
+  font: 700 23px/1.15 var(--big);
+}
+#where span {
+  display: block;
+  margin-top: 5px;
+  font: 400 15px/1.35 var(--type);
+  color: #d2c7b0;
+}
+#btns {
+  display: flex;
+  pointer-events: auto;
+  flex: none;
+}
+.ib {
+  min-height: 44px;
+  padding: 0 10px;
+  font: 400 16px/44px var(--type);
+  color: var(--ink);
+  position: relative;
+}
+.ib.on {
+  color: var(--lamp);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+}
+.ib i {
+  position: absolute;
+  right: 3px;
+  top: 9px;
+  width: 8px;
+  height: 8px;
+  border-radius: 8px;
+  background: var(--red);
+  display: none;
+}
+.ib.new i {
+  display: block;
+}
+.ib.off {
+  color: var(--dim);
+  text-decoration: line-through;
+}
+#hots {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  transition: opacity 0.25s;
+}
+.h {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: auto;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  display: grid;
+  place-items: center;
+}
+.h:before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #efe9df;
+  box-shadow:
+    0 0 0 4px #efe9df29,
+    0 0 10px #000;
+}
+.h.npc:before,
+.h.hid:before,
+.h.near:before {
+  background: var(--lamp);
+  box-shadow:
+    0 0 0 5px #ffb76833,
+    0 0 10px #000;
+}
+.h.seen:before {
+  background: #0006;
+  box-shadow: inset 0 0 0 1.5px #b5b0a6;
+}
+.h span {
+  position: absolute;
+  left: 36px;
+  top: 50%;
+  transform: translateY(-50%);
+  line-height: 1.15;
+  width: max-content;
+  max-width: var(--m, none);
+  text-align: left;
+  font-size: 17px;
+  text-shadow:
+    0 0 8px #000,
+    0 0 3px #000,
+    0 0 3px #000;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+.h.flip span {
+  left: auto;
+  right: 36px;
+  text-align: right;
+}
+.h.near span {
+  opacity: 1;
+}

@@ -1,0 +1,20 @@
+# Miejsce: bar
+# Zasady zapisu są w fabula/CZYTAJ.md. Kto wywołuje dany fragment, widać w pliku bar.gd obok.
+
+[szafa]
+-: Jest w niej jedna płyta, i to porysowana. Trąbka przeskakuje zawsze w tym samym miejscu.
+
+[kreda]
+-: „Na kreskę nie dajemy”. A pod spodem, prawie starte: „oprócz Tomka”.
+-: {wiem:ja|Czyli to o mnie. O nim. Sam już nie wiem.|Tomek. Tak jak ja.}
+
+[plakat]
+-: Turniej rzutek, dziś noc czterdziesta siódma. Chyba nikt nie zapisał, kiedy miał się skończyć.
+
+[stolik]
+-: Ktoś wydrapał coś pod blatem: „T.W. czeka 22.50”.
+-: Chciał, żeby zostało po nim choć tyle, na wypadek gdyby ktoś go szukał.
+
+[liscik]
+-: W szparze pod blatem tkwiła jeszcze złożona karteczka. Papier dawno zżółkł, ale szminka dalej jest czerwona.
+-: Czyli to on czekał, a ona miała przyjść.

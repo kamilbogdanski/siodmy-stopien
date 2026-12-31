@@ -1,0 +1,39 @@
+# Miejsce: m14
+# Zasady zapisu są w fabula/CZYTAJ.md. Kto wywołuje dany fragment, widać w pliku m14.gd obok.
+
+[intro]
+-: Otworzyła, zanim zdążyłem zapukać. Spojrzała na mnie i wypuściła z rąk filiżankę.
+N: Boże.
+N: Przepraszam. To przez to światło na klatce. Wzięłam pana za kogoś innego.
+T: Za kogo?
+N: Nieważne. Niech pan wejdzie, bo ciągnie ze schodów.
+
+[kapelusz]
+-: Męski, filcowy, bardzo zadbany. Nie należy do Marka, on nosi czapkę.
+-: Przymierzyłem go, sam nie wiem dlaczego. Pasował idealnie.
+N: Proszę to zdjąć. Słyszy pan? Proszę to zaraz zdjąć.
+
+[zdjecia]
+-: Nadia i Marek nad jeziorem. Potem Nadia sama. Na nowszych zdjęciach znów są razem, tylko że ona się starzeje, a on nie.
+
+[magnetofon]
+-: Stary magnetofon. Kasety w środku nie ma, ale kurzu też nie. Ktoś o niego dba.
+
+[kredens_nie]
+-: Za kredensem jest wsunięta teczka. Chciałem ją wyjąć, ale Nadia patrzyła mi na ręce.
+-: Najpierw muszę z nią porozmawiać.
+
+[kredens]
+-: Podpisana o 00.40. Dziewięć minut po jego śmierci.
+-: Człowiek ledwo umarł, a Halski już miał gotową umowę.
+
+[okno]
+-: Z naprzeciwka świeci różowy neon, prosto w pokój. Nadia nie zasłania okna. Mówi, że woli widzieć, kto idzie.
+
+[nagranie]
+-: Włożyłem kasetę. Najpierw szum, brzęk szkła, gdzieś w tle szafa grająca. A potem odezwał się mój głos.
+G: Lenko. Jeśli tego słuchasz, to znaczy, że nie wróciłem do domu. Przepraszam.
+G: Dzwoniłem do Halskiego, zaraz tu będzie. Oddam mu raport i powiem, że kopię ma już prokurator. Nie ma. Nagrałem ją tutaj, na drugiej stronie.
+G: Oni kopiują ludzi i nikogo nie pytają. Mnie pewnie też kiedyś skopiują. Jak go spotkasz, bądź dla niego miła. On nie będzie wiedział, że to nie ja.
+G: I niech ktoś w końcu naprawi ten siódmy stopień.
+-: Nagranie się skończyło, a taśma dalej szumiała. Długo nikt jej nie wyłączył.

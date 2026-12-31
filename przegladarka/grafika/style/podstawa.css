@@ -1,0 +1,91 @@
+:root {
+  --ink: #ece2cd;
+  --dim: #a59c8b;
+  --lamp: #ffb768;
+  --red: #d23a30;
+  --night: #060507;
+  --line: #ece2cd2e;
+  --paper: #ddd0b2;
+  --type: "Courier Prime", "Courier New", monospace;
+  --film: Literata, Georgia, serif;
+  --big: "Bodoni Moda", Didot, Georgia, serif;
+  --sb: env(safe-area-inset-bottom, 0px);
+  --st: env(safe-area-inset-top, 0px);
+  --slat: repeating-linear-gradient(172deg, #ffce8a00 0 13px, #ffce8a0b 17px 25px, #ffce8a00 29px 34px);
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+html,
+body {
+  height: 100%;
+  background: #030203;
+  overflow: hidden;
+  color: var(--ink);
+  font: 400 17px/1.5 var(--film);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  border-radius: 0;
+}
+button:focus-visible {
+  outline: 2px solid var(--lamp);
+  outline-offset: 3px;
+}
+#c {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
+}
+#vig,
+#grain,
+#fade {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+#vig {
+  background: linear-gradient(#030203d9, transparent 17%), radial-gradient(ellipse at 50% 46%, transparent 42%, #030203c7 100%);
+}
+#grain {
+  inset: -60px;
+  will-change: transform;
+  z-index: 60;
+  animation: g 0.5s steps(5) infinite;
+}
+@keyframes g {
+  0% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-31px, 17px);
+  }
+  40% {
+    transform: translate(23px, -29px);
+  }
+  60% {
+    transform: translate(-13px, -21px);
+  }
+  80% {
+    transform: translate(29px, 25px);
+  }
+}
+#fade {
+  background: #030203;
+  opacity: 1;
+  transition: opacity 0.6s;
+  z-index: 40;
+}

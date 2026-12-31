@@ -1,0 +1,97 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://silnik/gra.gd" id="1"]
+[ext_resource type="Script" path="res://silnik/interfejs.gd" id="2"]
+[ext_resource type="Script" path="res://silnik/fabula.gd" id="3"]
+[ext_resource type="Script" path="res://fabula/czolowka.gd" id="4"]
+[ext_resource type="Shader" path="res://grafika/shadery/snop.gdshader" id="5"]
+[ext_resource type="Shader" path="res://grafika/shadery/znacznik.gdshader" id="6"]
+[ext_resource type="Shader" path="res://grafika/shadery/ziarno.gdshader" id="7"]
+[ext_resource type="ArrayMesh" path="res://grafika/snop.res" id="8"]
+
+[sub_resource type="Environment" id="Srodowisko"]
+background_mode = 1
+background_color = Color(0.004, 0.008, 0.012, 1)
+ambient_light_source = 1
+tonemap_mode = 0
+glow_enabled = true
+glow_intensity = 0.5
+glow_strength = 0.9
+glow_bloom = 0.0
+glow_blend_mode = 1
+glow_hdr_threshold = 0.82
+
+[sub_resource type="ShaderMaterial" id="MatSnop"]
+render_priority = 4
+shader = ExtResource("5")
+
+[sub_resource type="ShaderMaterial" id="MatZnacznik"]
+render_priority = 2
+shader = ExtResource("6")
+
+[sub_resource type="ShaderMaterial" id="MatZiarno"]
+shader = ExtResource("7")
+
+[sub_resource type="PlaneMesh" id="Kolo"]
+size = Vector2(0.2, 0.2)
+
+[node name="Gra" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Srodowisko" type="WorldEnvironment" parent="."]
+environment = SubResource("Srodowisko")
+
+[node name="Kamera" type="Camera3D" parent="."]
+projection = 1
+keep_aspect = 0
+current = true
+size = 11.2
+near = 1.0
+far = 140.0
+
+[node name="Latarka" type="SpotLight3D" parent="."]
+visible = false
+light_color = Color(0.9, 0.95, 1, 1)
+light_energy = 0.0
+light_specular = 0.0
+light_size = 0.03
+shadow_enabled = true
+shadow_bias = 0.12
+shadow_normal_bias = 2.0
+shadow_caster_mask = 3
+spot_range = 9.0
+spot_attenuation = 0.9
+spot_angle = 23.0
+spot_angle_attenuation = 0.7
+
+[node name="Snop" type="MeshInstance3D" parent="."]
+visible = false
+cast_shadow = 0
+material_override = SubResource("MatSnop")
+mesh = ExtResource("8")
+
+[node name="Znacznik" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+material_override = SubResource("MatZnacznik")
+mesh = SubResource("Kolo")
+
+[node name="Fabula" type="Node" parent="."]
+script = ExtResource("3")
+
+[node name="Interfejs" type="CanvasLayer" parent="."]
+layer = 1
+script = ExtResource("2")
+
+[node name="Czolowka" type="CanvasLayer" parent="."]
+layer = 5
+script = ExtResource("4")
+
+[node name="Film" type="CanvasLayer" parent="."]
+layer = 100
+
+[node name="Ziarno" type="ColorRect" parent="Film"]
+material = SubResource("MatZiarno")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2

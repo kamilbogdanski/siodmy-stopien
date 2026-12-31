@@ -1,0 +1,15 @@
+{
+  "name": "siodmy-stopien",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Detektywistyczna gra noir w przeglądarce",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "buduj": "node narzedzia/buduj.mjs",
+    "test": "node narzedzia/buduj.mjs && node testy/przejscie.cjs swiadek"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0",
+    "three": "0.185.1"
+  }
+}

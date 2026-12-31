@@ -1,0 +1,5 @@
+Warsztat „Siódmego stopnia” (31.12.2026)
+Python 3.11.18, bpy 4.5.18 (pip), numpy 1.26.4, opencv-python-headless 4.10.0.84, pillow 13.0.0
+Rozpakuj do /tmp: ścieżki w skryptach to /tmp/mh (skrypty, awatary A/, rbt/, rooms/) i /tmp/bl (tex/, f/ czcionki)
+Pokój: python r_NAZWA.py 1 34   Siatka chodzenia bez renderu: python siatki.py NAZWA   Kontrola: siatki_test.py, siatki_obraz.py
+Awatary i animacje: Microsoft Rocketbox, licencja MIT (nota musi zostać w grze)

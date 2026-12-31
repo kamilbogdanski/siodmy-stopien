@@ -1,0 +1,12 @@
+from hum import *
+import os
+O=json.loads(os.environ.get('OVR','{}'))
+def cast(n):
+    k=O.get(n,{})
+    def H(*a,**d): d.setdefault('shoes','shoes04'); d.update(k); return Human(*a,**d)
+    if n=='tomasz': return H('male',age=.8,muscle=.55,weight=.55,height=.55,skin_='middleage_caucasian_male',hair='short02',haircol='#4a4038',brows='eyebrow006',outfit='toigo_male_double-breasted_suit',osurf=dict(val=3.4,tint='#c8a878'),hat='fedora01',hatcol='#4a4038',eyes='grey',coat='#403633',collar_=dict(h=.62,out=.22),extra={'nose/nose-hump-incr':.5,'chin/chin-width-incr':.5,'cheek/*-cheek-bones-incr':.5,'cheek/*-cheek-volume-decr':.5,'eyes/*-eye-bag-incr':.6,'mouth/mouth-scale-horiz-incr':.3})
+    if n=='nadia': return H('female',age=.97,muscle=.4,weight=.5,height=.35,skin_='old_caucasian_female',hair='rehmanpolanski_hair_bun_brown',haircol='#d6d2d0',brows='eyebrow003',browcol='#a09a94',outfit='female_elegantsuit01',osurf=dict(sat=.15,val=1.6,tint='#9a86a8'),eyes='lightblue',extra={'nose/nose-scale-depth-incr':.4,'mouth/mouth-angles-down':.4,'eyes/*-eye-bag-incr':.7})
+    if n=='marek': return H('male',age=.78,muscle=.5,weight=.42,height=.6,skin_='middleage_caucasian_male',hair='short04',haircol='#a49c92',brows='eyebrow002',outfit='male_casualsuit05',eyes='ice',skinsat=.45,skinval=.95,extra={'head/head-oval':.6,'nose/nose-scale-vert-incr':.6,'chin/chin-height-incr':.4,'cheek/*-cheek-volume-decr':.8})
+    if n=='lena': return H('female',age=.52,muscle=.5,weight=.42,height=.5,skin_='young_caucasian_female',hair='toigo_inverted_bob_with_bangs',haircol='#1fb8b0',brows='eyebrow004',outfit='toigo_female_suit',osurf=dict(val=2.2,sat=.8,tint='#8a7ac0'),eyes='green',extra={'nose/nose-hump-incr':.35,'mouth/mouth-scale-horiz-incr':.4,'mouth/mouth-lowerlip-volume-incr':.3})
+    if n=='bruno': return H('male',age=.7,muscle=.85,weight=.85,height=.75,skin_='middleage_african_male',hair=None,brows='eyebrow001',outfit='male_worksuit01',ocol='#6a7a86',eyes='brown',skinval=1.5,extra={'head/head-square':.7,'nose/nose-scale-horiz-incr':.7,'chin/chin-width-incr':.7,'neck/neck-scale-horiz-incr':.6})
+    if n=='halski': return H('male',age=.92,muscle=.4,weight=.4,height=.6,skin_='old_caucasian_male',hair='short01',haircol='#e2e2e6',brows='eyebrow007',outfit='toigo_suit_with_jacket_and_bowtie',eyes='ice',extra={'head/head-rectangular':.6,'nose/nose-point-down':.5,'nose/nose-width3-decr':.4,'cheek/*-cheek-bones-incr':.8,'mouth/mouth-upperlip-volume-decr':.4})

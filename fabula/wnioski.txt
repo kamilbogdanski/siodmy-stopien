@@ -1,0 +1,22 @@
+# Myśli po połączeniu dwóch dowodów na tablicy.
+# Zasady zapisu są w fabula/CZYTAJ.md. Kto wywołuje dany fragment, widać w pliku wnioski.gd obok.
+
+[prad]
+-: W aktach piszą o awarii oświetlenia. A na zdjęciu z tej samej nocy, piętro wyżej, świeci się przycisk windy.
+-: Coś tu się nie zgadza. Jeśli nie było prądu, to winda też powinna być ciemna.
+T: Nadbrzeżna 7. Pojadę tam i sam się rozejrzę.
+
+[dzwignia]
+-: Dwie osoby weszły po schodach, a jedna zeszła. To się zgadza. Tylko nikt nie zapytał, kto jechał windą.
+-: Ktoś jeszcze tam był. Ktoś, kto nosi rękawiczki i umie wyjść po cichu.
+
+[najemca]
+-: Wolskich jest w tym mieście kilkuset. Powtarzałem to sobie przez całą drogę.
+-: Ale kapelusz na mnie pasował. I to już nie dawało mi spokoju.
+
+[ja]
+-: Na tabliczce stało: Tomasz Wolski. W kapeluszu to samo. Tomasz Wolski.
+-: Spróbowałem przypomnieć sobie poprzednią zimę. Pamiętałem wszystko, dzień po dniu. Aż do tamtych schodów. Dalej nie było nic.
+T: Uruchomiony dwadzieścia jeden dni temu.
+-: Tyle samo mam to biuro. Dalej nie sięga żaden rachunek ani żadne moje wspomnienie.
+-: To ja jestem tą kopią. Od rana szukam człowieka, który mnie zabił.

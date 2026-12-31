@@ -1,0 +1,46 @@
+# Miejsce: cmentarz
+# Zasady zapisu są w fabula/CZYTAJ.md. Kto wywołuje dany fragment, widać w pliku cmentarz.gd obok.
+
+[intro]
+-: Znalazłem ten cmentarz w spisie, zaraz za torami.
+-: Przyjechałem zobaczyć grób człowieka, którego pamiętam jako siebie. Dziwne uczucie.
+
+[grob_znowu]
+-: Tomasz Wolski, siedemnasty stycznia. Postałem tu jeszcze chwilę.
+
+[grob]
+-: Tomasz Wolski, siedemnasty stycznia. Więcej na kamieniu nie ma.
+-: Pamiętam jego dzieciństwo, jego ślub i narodziny Leny. A to on tu leży, nie ja.
+
+[grob_k]
+-: Zdjąłem kapelusz i stałem tak kilka minut. Zmokłem, ale nie chciało mi się jeszcze iść.
+
+[grob_o]
+-: Powiedziałem to na głos. Głupio mówić do kamienia, ale poczułem się lepiej.
+
+[grob_w]
+-: Nie wiem, czy ona tego chce. Ale chciałem mu to obiecać.
+
+[lilie]
+-: Kwiaty były świeże, najwyżej kilkudniowe. Przy wazonie leżał kartonik z kwiaciarni.
+
+[lilie_po]
+-: Ktoś od siedmiu lat co miesiąc zamawia mu lilie. Rachunek płaci W. H.
+-: {fakt:wera1|Wera Halska. Pierwsze zamówiła trzy dni po jego śmierci.|Pierwsze zamówienie jest z trzeciego dnia po jego śmierci.}
+
+[znicz]
+-: Dopiero z latarką zobaczyłem, że na zniczu jest przyklejona karteczka.
+
+[znicz_po]
+-: Litera N to pewnie Nadia.
+-: Musi tu często przychodzić, bo znicz jest nowy.
+
+[kaplica]
+-: Kaplica jest zamknięta, ale w środku się świeci. Zapukałem, nikt nie otworzył.
+
+[lawka]
+-: Na oparciu ktoś wyciął scyzorykiem „Lena”. Pewnie siedziała tu, jak była młodsza.
+
+[sasiad]
+-: Helena Zaremba. Pod nazwiskiem jest tabliczka firmy Pamięć.
+{mam:notes|-: Była na liście w notesie, numer dwieście dziewięć. Jej też nikt nie zapytał o zgodę.|-: Ktoś ma w domu jej echo. A na grób chyba nikt już nie przychodzi.}

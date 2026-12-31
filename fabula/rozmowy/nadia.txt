@@ -1,0 +1,96 @@
+# Rozmowy z postacią: nadia
+# Zasady zapisu są w fabula/CZYTAJ.md. Kto wywołuje dany fragment, widać w pliku nadia.gd obok.
+
+[po_wyznaniu]
+N: Niech pan idzie na te schody i to skończy. Będę stała w drzwiach. Tym razem ich nie zamknę.
+
+[po_peknieciu]
+N: Już i tak za dużo powiedziałam. I niech pan nie zagląda za kredens.
+-: Skoro mówi mi o tym drugi raz, to chyba chce, żebym tam zajrzał.
+{mam:umowa,brak:zgloszenie|N: Tę umowę przyniósł mi Halski. Reszta dokumentów jest u nich, w archiwum.|}
+
+[start]
+N: Napije się pan herbaty? Marek też weźmie. To znaczy potrzyma filiżankę, on lubi ciepło.
+
+[z1]
+T: Jakie syreny? Karetki nikt nie wzywał.
+N: To może mi się śniło.
+
+[z1_kapelusz]
+T: Ten kapelusz należał do ofiary. Skąd się wziął na pani wieszaku?
+N: Leżał na schodach. Nie mogłam go tak zostawić, padało przez okno.
+T: Czyli pani wyszła na klatkę. Czyli pani nie spała.
+
+[z1_automat]
+T: Dwie minuty przed północą ktoś zadzwonił z budki do Pamięci. Do nich, a nie na pogotowie.
+N: Tylko ten numer miałam. Wisiał na lodówce. Trzęsły mi się ręce, nie myślałam o niczym innym.
+
+[z2]
+T: W całym domu? W windzie też?
+N: Nie wiem, ja windą nie jeżdżę.
+
+[z2_bezpiecznik]
+T: Bezpieczniki są całe. Ktoś opuścił dźwignię, i to tylko dla czwartego i piątego piętra.
+N: Słyszałam ten zgrzyt. Myślałam, że to dozorca.
+T: Dozorca? Za dwadzieścia dwunasta w nocy?
+N: Wiem, jak to brzmi. Chciałam, żeby to był dozorca.
+
+[z2_foto]
+T: Na zdjęciu świeci się winda. Prąd był.
+N: On też tak patrzył. Każdy drobiazg zauważył, a człowieka obok nie.
+
+[z3]
+T: A kogoś znajomego?
+-: Zaczęła poprawiać serwetę, chociaż leżała równo.
+N: Niech mnie pan nie łapie za słowa.
+
+[z3_domofon]
+T: 23.31, karta dyrekcji. Halski był w tym domu, zanim ktokolwiek spadł.
+N: Niech pan nie mówi tego nazwiska przy Marku. On się wtedy zacina.
+
+[z3_spinka]
+T: To leżało pod siódmym stopniem.
+N: Schowaj to. Szybko, zanim Marek zobaczy.
+-: Powiedziała do mnie na „ty”. Chyba nawet tego nie zauważyła.
+
+[z4]
+T: Marek jest echem, pani Nadio.
+N: Marek jest moim mężem. A co tam jest w papierach, to mnie nie obchodzi.
+
+[pekla]
+-: Usiadła. Pierwszy raz, odkąd przyszedłem, nic nie poprawiała i nic nie nalewała.
+N: Podpisałam coś, czego nie powinnam. Niech pan zapyta Marka o kroki. Tego mu nie zablokowali.
+N: I proszę nie zaglądać za kredens.
+
+[koniec]
+N: Wystarczy już. Niech pan pije, bo wystygnie.
+-: Tyle że nic mi nie nalała. Muszę wrócić z czymś, czemu nie będzie mogła zaprzeczyć.
+
+[wyznanie]
+T: O 00.09 był przytomny. O 00.14 zrobili mu skan. O 00.31 zmarł. A o 00.40 pani podpisała umowę.
+-: Nie zaprzeczyła. Postawiła przede mną filiżankę i tym razem nalała herbaty.
+N: Usłyszałam, jak spadł. Wyszłam ze świeczką. Leżał na półpiętrze i prosił, żeby zapalić światło.
+N: Pobiegłam do budki. Miałam tylko numer do nich, bo Marek był tam na miesiąc próbny.
+N: Przyjechali bardzo szybko. Pomyślałam: dzięki Bogu. A oni zaczęli rozkładać kable.
+T: A Halski?
+N: Stał na schodach, w ciemności. Był tam już wcześniej. Zapytał, czy chcę, żeby Marek został na dłużej.
+N: I ja powiedziałam, że tak. Tamten jeszcze oddychał, a ja powiedziałam, że tak.
+
+[odp_z]
+N: Wiem. Myślę o tym każdej nocy.
+
+[odp_w]
+N: Nie ja. Ale zamknęłam drzwi i nikomu nic nie powiedziałam.
+
+[odp_m]
+-: Wsypała mi dwie kostki cukru, nie pytając. Pamiętała, jak on pił.
+
+[wyznanie_po]
+N: Powiem to każdemu, komu trzeba. Nawet jeśli mi potem zabiorą Marka.
+M: Nadiu, ja wszystko słyszę.
+N: Wiem, kochany. Chciałam, żebyś słyszał.
+
+[znicz]
+T: Byłem na cmentarzu. To pani pali mu znicze?
+N: Ja. Prosił wtedy, żeby zapalić światło, a ja miałam tylko świeczkę i kazali mi ją zgasić.
+N: Wiem, że jemu to już nic nie da. Ale mnie trochę lżej.

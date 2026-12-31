@@ -1,0 +1,272 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://silnik/wnetrze.gd" id="1_w5q7v"]
+[ext_resource type="Resource" path="res://scenografia/m14/siatka.res" id="2_adli7"]
+[ext_resource type="Shader" path="res://grafika/shadery/tlo.gdshader" id="3_mwelo"]
+[ext_resource type="Texture2D" path="res://scenografia/m14/energia.webp" id="4_eidkt"]
+[ext_resource type="Texture2D" path="res://scenografia/m14/tlo.webp" id="5_uf2s5"]
+[ext_resource type="Shader" path="res://grafika/shadery/wnetrze.gdshader" id="6_kthee"]
+[ext_resource type="Texture2D" path="res://scenografia/m14/kolor.webp" id="7_lbdo4"]
+[ext_resource type="Texture2D" path="res://scenografia/m14/normalne.webp" id="8_f1ceu"]
+[ext_resource type="ArrayMesh" path="res://scenografia/m14/bryla.res" id="9_a4kau"]
+[ext_resource type="Shape3D" path="res://scenografia/m14/kolizja.res" id="10_sql5n"]
+[ext_resource type="Shader" path="res://grafika/shadery/poswiata.gdshader" id="11_l4skp"]
+[ext_resource type="Script" path="res://silnik/punkt.gd" id="12_bhngh"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r4kyy"]
+render_priority = 0
+shader = ExtResource("3_mwelo")
+shader_parameter/tlo = ExtResource("5_uf2s5")
+shader_parameter/energia = ExtResource("4_eidkt")
+
+[sub_resource type="QuadMesh" id="QuadMesh_u5i58"]
+size = Vector2(10.8, 7.2782607)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8cqwd"]
+render_priority = 0
+shader = ExtResource("6_kthee")
+shader_parameter/tlo = ExtResource("5_uf2s5")
+shader_parameter/kolor = ExtResource("7_lbdo4")
+shader_parameter/energia = ExtResource("4_eidkt")
+shader_parameter/normalne = ExtResource("8_f1ceu")
+shader_parameter/ma_normalne = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r1eu6"]
+render_priority = 4
+shader = ExtResource("11_l4skp")
+
+[sub_resource type="QuadMesh" id="QuadMesh_vnxd1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o18xi"]
+render_priority = 4
+shader = ExtResource("11_l4skp")
+
+[sub_resource type="QuadMesh" id="QuadMesh_3vdba"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bncwn"]
+render_priority = 4
+shader = ExtResource("11_l4skp")
+
+[sub_resource type="QuadMesh" id="QuadMesh_bwv1r"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_08u57"]
+render_priority = 4
+shader = ExtResource("11_l4skp")
+
+[sub_resource type="QuadMesh" id="QuadMesh_7ujgu"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gwpvf"]
+render_priority = 4
+shader = ExtResource("11_l4skp")
+
+[sub_resource type="QuadMesh" id="QuadMesh_pdv2o"]
+
+[node name="M 14" type="Node3D" unique_id=1933153551]
+script = ExtResource("1_w5q7v")
+srodek = Vector3(0, 1, -0.1)
+rozmiar = Vector2(10.8, 7.2782607)
+siatka = ExtResource("2_adli7")
+
+[node name="Tlo" type="MeshInstance3D" parent="." unique_id=1516409333]
+transform = Transform3D(0.70710677, -0.4353384, 0.55720776, 0, 0.7880108, 0.6156615, -0.70710677, -0.4353384, 0.55720776, -22.288311, -23.626461, -22.388311)
+material_override = SubResource("ShaderMaterial_r4kyy")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_u5i58")
+
+[node name="Bryla" type="MeshInstance3D" parent="." unique_id=676943067]
+material_override = SubResource("ShaderMaterial_8cqwd")
+mesh = ExtResource("9_a4kau")
+
+[node name="Kolizja" type="StaticBody3D" parent="." unique_id=145779229]
+
+[node name="Ksztalt" type="CollisionShape3D" parent="Kolizja" unique_id=60260474]
+shape = ExtResource("10_sql5n")
+
+[node name="Swiatla" type="Node3D" parent="." unique_id=60704562]
+
+[node name="Lampa1" type="OmniLight3D" parent="Swiatla" unique_id=58900684]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, 2.6, -3.4)
+light_color = Color(1, 0.22745098, 0.59607846, 1)
+light_energy = 7.65
+light_size = 0.22
+shadow_enabled = true
+shadow_bias = 0.04
+shadow_blur = 1.4
+shadow_caster_mask = 6
+omni_range = 16.0
+omni_attenuation = 2.0
+
+[node name="Lampa2" type="OmniLight3D" parent="Swiatla" unique_id=1024166892]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 1.4, -2.5)
+light_color = Color(0.16470589, 0.65882355, 1, 1)
+light_energy = 5.525
+light_size = 0.22
+shadow_enabled = true
+shadow_bias = 0.04
+shadow_blur = 1.4
+shadow_caster_mask = 6
+omni_range = 16.0
+omni_attenuation = 2.0
+
+[node name="Lampa3" type="OmniLight3D" parent="Swiatla" unique_id=261962851]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 1.76, -0.4)
+light_color = Color(1, 0.72156864, 0.3764706, 1)
+light_energy = 4.42
+light_size = 0.22
+shadow_enabled = true
+shadow_bias = 0.04
+shadow_blur = 1.4
+shadow_caster_mask = 6
+omni_range = 15.1
+omni_attenuation = 2.0
+
+[node name="Lampa4" type="OmniLight3D" parent="Swiatla" unique_id=1757604790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 2.6, 2.4)
+light_color = Color(0.6039216, 0.84705883, 0.7529412, 1)
+light_energy = 2.21
+light_size = 0.22
+shadow_enabled = true
+shadow_bias = 0.04
+shadow_blur = 1.4
+shadow_caster_mask = 6
+omni_range = 11.7
+omni_attenuation = 2.0
+
+[node name="Lampa5" type="OmniLight3D" parent="Swiatla" unique_id=182165894]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7, 2, 2)
+light_color = Color(1, 0.6901961, 0.3764706, 1)
+light_energy = 1.19
+light_size = 0.22
+shadow_enabled = true
+shadow_bias = 0.04
+shadow_blur = 1.4
+shadow_caster_mask = 6
+omni_range = 9.5
+omni_attenuation = 2.0
+
+[node name="Lampa6" type="OmniLight3D" parent="Swiatla" unique_id=207259888]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 2.5, -0.4)
+light_color = Color(1, 0.8117647, 0.5411765, 1)
+light_energy = 0.765
+light_size = 0.22
+shadow_enabled = true
+shadow_bias = 0.04
+shadow_blur = 1.4
+shadow_caster_mask = 6
+omni_range = 8.3
+omni_attenuation = 2.0
+
+[node name="Lampa7" type="OmniLight3D" parent="Swiatla" unique_id=562714712]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 1.4, 1.9)
+light_color = Color(0.3529412, 0.65882355, 1, 1)
+light_energy = 0.425
+light_size = 0.22
+shadow_enabled = true
+shadow_bias = 0.04
+shadow_blur = 1.4
+shadow_caster_mask = 6
+omni_range = 7.1
+omni_attenuation = 2.0
+
+[node name="Poswiaty" type="Node3D" parent="." unique_id=311136659]
+
+[node name="Poswiata1" type="MeshInstance3D" parent="Poswiaty" unique_id=1693683343]
+transform = Transform3D(8.96, 0, 0, 0, 5.6, 0, 0, 0, 1, 2.1, 1.82, -3.4)
+material_override = SubResource("ShaderMaterial_r1eu6")
+cast_shadow = 0
+instance_shader_parameters/barwa = Color(1, 0.22745098, 0.59607846, 1)
+instance_shader_parameters/sila = 0.05
+mesh = SubResource("QuadMesh_vnxd1")
+
+[node name="Poswiata2" type="MeshInstance3D" parent="Poswiaty" unique_id=1225419315]
+transform = Transform3D(7.488, 0, 0, 0, 4.68, 0, 0, 0, 1, -0.6, 1.232, -0.4)
+material_override = SubResource("ShaderMaterial_o18xi")
+cast_shadow = 0
+instance_shader_parameters/barwa = Color(1, 0.72156864, 0.3764706, 1)
+instance_shader_parameters/sila = 0.05
+mesh = SubResource("QuadMesh_3vdba")
+
+[node name="Poswiata3" type="MeshInstance3D" parent="Poswiaty" unique_id=1408226125]
+transform = Transform3D(8.32, 0, 0, 0, 5.2, 0, 0, 0, 1, 0.4, 0.98, -2.5)
+material_override = SubResource("ShaderMaterial_bncwn")
+cast_shadow = 0
+instance_shader_parameters/barwa = Color(0.16470589, 0.65882355, 1, 1)
+instance_shader_parameters/sila = 0.05
+mesh = SubResource("QuadMesh_bwv1r")
+
+[node name="Poswiata4" type="MeshInstance3D" parent="Poswiaty" unique_id=2018783261]
+transform = Transform3D(5.056, 0, 0, 0, 3.16, 0, 0, 0, 1, -3.7, 1.4, 2)
+material_override = SubResource("ShaderMaterial_08u57")
+cast_shadow = 0
+instance_shader_parameters/barwa = Color(1, 0.6901961, 0.3764706, 1)
+instance_shader_parameters/sila = 0.05
+mesh = SubResource("QuadMesh_7ujgu")
+
+[node name="Poswiata5" type="MeshInstance3D" parent="Poswiaty" unique_id=1661085717]
+transform = Transform3D(5.824, 0, 0, 0, 3.64, 0, 0, 0, 1, 3, 1.82, 2.4)
+material_override = SubResource("ShaderMaterial_gwpvf")
+cast_shadow = 0
+instance_shader_parameters/barwa = Color(0.6039216, 0.84705883, 0.7529412, 1)
+instance_shader_parameters/sila = 0.05
+mesh = SubResource("QuadMesh_pdv2o")
+
+[node name="Wejscia" type="Node3D" parent="." unique_id=40732921]
+
+[node name="poczatek" type="Marker3D" parent="Wejscia" unique_id=1433041122]
+transform = Transform3D(0.16996716, 0, 0.98544973, 0, 1, 0, -0.98544973, 0, 0.16996716, -3.2, 0, 2)
+
+[node name="Punkty" type="Node3D" parent="." unique_id=1722928558]
+
+[node name="kap" type="Marker3D" parent="Punkty" unique_id=1359759552]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 1.7, 1.04)
+gizmo_extents = 0.2
+script = ExtResource("12_bhngh")
+podpis = "Kapelusz na wieszaku"
+stan_przy = Vector3(-2.9, 0.7, 1)
+
+[node name="fot" type="Marker3D" parent="Punkty" unique_id=1990707527]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9, 2.1, -0.8)
+gizmo_extents = 0.2
+script = ExtResource("12_bhngh")
+podpis = "Zdjęcia na ścianie"
+stan_przy = Vector3(-2.9, 1.1, -0.8)
+
+[node name="mag" type="Marker3D" parent="Punkty" unique_id=2043713454]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0.8, -2)
+gizmo_extents = 0.2
+script = ExtResource("12_bhngh")
+podpis = "Magnetofon"
+stan_przy = Vector3(-2.9, 0, -1.9)
+
+[node name="kre" type="Marker3D" parent="Punkty" unique_id=2124546258]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 1.4, -2.5)
+gizmo_extents = 0.2
+script = ExtResource("12_bhngh")
+podpis = "Za kredensem"
+stan_przy = Vector3(-2.4, 0.4, -1.8)
+ukryty = true
+
+[node name="okn" type="Marker3D" parent="Punkty" unique_id=453757141]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, 1.7, -2.9)
+gizmo_extents = 0.2
+script = ExtResource("12_bhngh")
+podpis = "Okno"
+stan_przy = Vector3(1.7, 0.7, -2.3)
+
+[node name="wyj" type="Marker3D" parent="Punkty" unique_id=418690190]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.95, 1.3, 2)
+gizmo_extents = 0.2
+script = ExtResource("12_bhngh")
+podpis = "Wyjdź na klatkę"
+stan_przy = Vector3(-3.4, 0.3, 2)
+przejscie = "schody"
+
+[node name="Osoby" type="Node3D" parent="." unique_id=2086176397]
+
+[node name="nadia" type="Marker3D" parent="Osoby" unique_id=2137708884]
+transform = Transform3D(0.8253356, 0, -0.5646425, 0, 1, 0, 0.5646425, 0, 0.8253356, -0.3, 0, 0.9)
+gizmo_extents = 0.4
+
+[node name="marek" type="Marker3D" parent="Osoby" unique_id=1147356156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, -2.1)
+gizmo_extents = 0.4

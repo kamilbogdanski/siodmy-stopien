@@ -1,0 +1,32 @@
+# Miejsce: ulica
+# Zasady zapisu są w fabula/CZYTAJ.md. Kto wywołuje dany fragment, widać w pliku ulica.gd obok.
+
+[intro]
+-: Nadbrzeżna. Rzekę dawno zasypali, została tylko nazwa i wilgoć w murach.
+-: Bar, budka telefoniczna i brama z siódemką. Ktoś mógł coś widzieć albo słyszeć.
+
+[automat]
+-: Te stare automaty zapisują każde połączenie. Trzeba tylko mieć klucz serwisowy. Ja mam.
+-: Coś w środku zaterkotało i wysunął się pasek papieru.
+
+[automat_po]
+-: O 23.10 ktoś stąd zadzwonił na prywatny numer dyrektora Pamięci. Pół godziny później człowiek spadł ze schodów.
+-: I jeszcze jedna rozmowa, dwie minuty przed północą. Z firmą Pamięć. Nikt nie zadzwonił po karetkę.
+
+[domofon]
+-: Domofon ma własny rejestr. Najwyraźniej nikt o tym nie pamiętał, bo niczego nie skasowali.
+
+[reklama]
+-: „Zostaw nam głos, twarz i trzy wspomnienia. Resztę uzupełnimy”. Tak robią echa, czyli kopie zmarłych.
+-: Według prawa echo nie jest człowiekiem. Nie może podpisać umowy ani zeznawać w sądzie.
+
+[witryna]
+-: W środku kilka osób. Każda siedzi przy innym stoliku i żadna z nikim nie rozmawia.
+
+[napis]
+-: Prawie się starło, ale w świetle latarki da się odczytać: „Wolski miał rację”.
+-: Ktoś to kiedyś napisał, a ktoś inny próbował zamalować. Ciekawe, w czym miał rację.
+
+[brama]
+-: Zamek na kod, cztery cyfry. Nie będę tu stał do rana i zgadywał.
+-: Barman z naprzeciwka pewnie zna ten kod. Oni zawsze znają.

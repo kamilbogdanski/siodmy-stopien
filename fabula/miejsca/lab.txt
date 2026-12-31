@@ -1,0 +1,40 @@
+# Miejsce: lab
+# Zasady zapisu są w fabula/CZYTAJ.md. Kto wywołuje dany fragment, widać w pliku lab.gd obok.
+
+[intro]
+-: Karta Leny zadziałała od razu. W środku było zimno i cicho, tylko szumiały wentylatory.
+-: Na środku stoi fotel do skanowania. W szafach pod ścianą trzymają ludzi, a raczej to, co z nich zapisano.
+
+[raport]
+-: Dwustu dwunastu osób nikt nie zapytał o zgodę. Autor raportu chciał z tym iść do prokuratora.
+-: Podpisano: T. Wolski. Od rana ciągle trafiam na to nazwisko.
+
+[karty]
+-: Oddychał. Rozmawiał z nimi. Prosił, żeby zapalić światło.
+-: Mieli ponad dwadzieścia minut, żeby wezwać karetkę. Zamiast tego zrobili mu skan.
+
+[tuba]
+-: W dwóch tubach ktoś jest. Trzecia stoi pusta, a podłoga obok jest jeszcze mokra.
+-: {mam:kapelusz|Przeczytałem tabliczkę dwa razy. To samo nazwisko było w kapeluszu u Nadii.|Na tabliczce jest nazwisko: Tomasz Wolski. Muszę sprawdzić, gdzie jeszcze się pojawia.}
+
+[fotel]
+-: Podłokietniki są wytarte do gołej skóry. Ludzie musieli się ich mocno trzymać.
+-: {wiem:ja|Pamiętam ten sufit. To pierwsza rzecz, jaką w życiu zobaczyłem.|Spojrzałem w sufit i miałem wrażenie, że już go kiedyś widziałem.}
+
+[jubileusz]
+-: Osiemnasty stycznia, tort i szampan. Kilka godzin wcześniej zginął człowiek, ale przyjęcia nie odwołali.
+
+[biurko_zamkniete]
+-: Pierwsza szuflada jest pusta. Druga się zacina, a nie chcę zostawić śladów.
+-: Ktoś, kto tu bywa, pewnie wie, jak ją otworzyć.
+
+[biurko_halski]
+H: Proszę, niech pan czyta. To wszystko jest zgodne z prawem.
+-: Połowa firmy, trzy dni po pogrzebie sprawy. W polu „powód” ktoś wpisał jedno słowo: podziękowanie.
+
+[biurko]
+-: Pociągnąłem mocno, tak jak mówiła. Na wierzchu leżał akt własności.
+-: Połowa firmy, trzy dni po tamtej nocy. W polu „powód” ktoś wpisał jedno słowo: podziękowanie.
+
+[szafy]
+-: Każda lampka to jedna zapisana osoba. Są ich tu setki.

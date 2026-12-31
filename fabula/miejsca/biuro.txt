@@ -1,0 +1,38 @@
+# Miejsce: biuro
+# Zasady zapisu są w fabula/CZYTAJ.md. Kto wywołuje dany fragment, widać w pliku biuro.gd obok.
+
+[intro]
+-: Padało od trzech dni. Siedziałem w biurze i czekałem, aż ktoś zadzwoni z jakąkolwiek sprawą.
+-: Kiedy w końcu zadzwonił, nie zdążyłem odebrać. Nagrał się na sekretarkę.
+
+[sekretarka]
+K: Chodzi o sprawę sto czternaście. Nadbrzeżna 7, schody między czwartym a piątym piętrem. Napisali, że spadł.
+K: Akta leżą w kopercie pod pana drzwiami. Zapłaciłem z góry. Proszę sprawdzić, czy na pewno spadł.
+K: I niech pan uważa na siódmy stopień. Skrzypi.
+-: Głos był zniekształcony, nie wiem nawet, czy to mężczyzna. Ale skoro wie, który stopień skrzypi, to musiał po tych schodach chodzić.
+
+[akta]
+-: „Upadek w wyniku awarii oświetlenia”. Pięć zdań i sprawa zamknięta.
+-: Nazwisko ofiary ktoś zamalował tuszem. Klient nic o tym nie wspomniał.
+
+[foto]
+-: Schody, obrys kredą, noc. Zwykłe zdjęcie z miejsca wypadku.
+-: Tylko w rogu coś się świeci. Muszę to porównać z aktami.
+
+[szuflada]
+-: Szukałem ołówka, a znalazłem rachunek za czynsz.
+-: Według niego wynajmuję to biuro od dwudziestu jeden dni. A byłem pewien, że siedzę tu od lat.
+
+[tablica]
+-: Tu przypinam wszystko, co znajdę. Czasem dopiero jak dwie rzeczy wiszą obok siebie, widać, że coś nie gra.
+
+[okno]
+-: Leje. O tej porze po ulicy chodzą już tylko ci, co muszą.
+-: Naprzeciwko wisi reklama firmy Pamięć: „Nikt nie musi odchodzić na dobre”. Podobno mają kolejkę na pół roku.
+
+[kanapa]
+-: Tu sypiam. Koc jest złożony, a poduszka gładka, jakby nikt jej nie dotykał.
+-: {wiem:ja|Teraz wiem, dlaczego. Echa nie śpią. Ja tylko myślałem, że śpię.|Dziwne, nie pamiętam, żebym ją poprawiał.}
+
+[telewizor]
+-: W wiadomościach dyrektor Halski z Pamięci otwierał kolejny oddział. Uśmiechał się i poprawiał spinki przy mankietach.

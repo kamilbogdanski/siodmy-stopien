@@ -1,0 +1,79 @@
+.busy #hud {
+  opacity: 0;
+  pointer-events: none;
+}
+.busy #hots {
+  opacity: 0;
+}
+.busy .h,
+.busy #btns {
+  pointer-events: none;
+}
+@media (max-width: 700px) {
+  #vig {
+    background:
+      linear-gradient(#030203f2 6%, #030203b8 13%, transparent 25%), radial-gradient(ellipse at 50% 46%, transparent 42%, #030203c7 100%);
+  }
+  #hud {
+    flex-direction: column-reverse;
+    gap: 0;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  #btns {
+    align-self: stretch;
+    justify-content: space-between;
+  }
+  .ib {
+    padding: 0 2px;
+    font-size: 15px;
+  }
+  .ib i {
+    right: -7px;
+  }
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px 12px;
+  }
+  .card {
+    font-size: 13px;
+    padding: 6px 6px 8px;
+    hyphens: auto;
+  }
+  .scr h2 {
+    font-size: 24px;
+  }
+  .tabs {
+    gap: 14px;
+  }
+  .tabs button {
+    font-size: 19px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #grain,
+  #zoom img {
+    animation: none;
+  }
+}
+@media (hover: hover) {
+  .ib:hover {
+    color: var(--lamp);
+  }
+  .op:hover {
+    color: var(--lamp);
+    border-color: #ffb76880;
+  }
+  .op.go:hover {
+    color: #ffd7a4;
+  }
+  .x:hover {
+    color: var(--lamp);
+  }
+  .loc button:hover img {
+    filter: none;
+  }
+  .h:hover span {
+    opacity: 1;
+  }
+}

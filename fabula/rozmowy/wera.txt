@@ -1,0 +1,167 @@
+# Rozmowy z postacią: wera
+# Zasady zapisu są w fabula/CZYTAJ.md. Kto wywołuje dany fragment, widać w pliku wera.gd obok.
+
+[wejscie]
+-: Nie zdążyłem wyjść. W drzwiach stała kobieta w czarnym kostiumie. Kapelusz zasłaniał jej pół twarzy.
+W: Pan już wychodzi? Szkoda. Właśnie zebrałam się na odwagę, żeby zapukać.
+T: Nie słyszałem pukania.
+W: Bo jeszcze nie zapukałam.
+-: Podniosła głowę i zamilkła. Patrzyła na mnie tak, jak się patrzy na kogoś, kogo dawno się pożegnało.
+W: Przepraszam. Ma pan ogień?
+
+[odp1_o]
+-: Zapaliła. Ręka w czarnej rękawiczce nawet jej nie drgnęła. Moja tak.
+
+[odp1_k]
+W: Kimś, kto dobrze płaci. Wystarczy panu imię? Wera.
+
+[odp1_z]
+W: Dla mnie zrobi pan wyjątek. Wszyscy robią.
+
+[oferta]
+W: Dam panu dwa razy tyle, ile dostał pan za sprawę sto czternaście. Za to, żeby pan jej nie ruszał.
+T: Skąd pani wie, nad czym pracuję?
+W: To małe miasto, a ja źle sypiam. Tamten człowiek nie żyje, a pan jeszcze tak. Niech to tak zostanie.
+
+[kasa_b]
+-: Wziąłem. Niczego jej nie obiecałem, a czynsz sam się nie zapłaci.
+W: Rozsądny człowiek. Tacy żyją najdłużej.
+
+[kasa_o]
+W: Uczciwy. Znałam już jednego uczciwego.
+T: I co się z nim stało?
+W: Spadł.
+
+[wyjscie]
+W: Gdyby zmienił pan zdanie, wieczorami siedzę w barze „Pod Zerem”. Mam na imię Wera.
+-: Wyszła, ale zapach perfum został. Znałem go. Nie miałem pojęcia skąd.
+
+[bar]
+-: Siedziała w rogu, tam gdzie wcześniej tamta dziewczyna. Przed nią stały dwa kieliszki, jeden pełny.
+W: Niech pan siada. Ten drugi jest dla pana.
+T: W pracy nie piję.
+W: On też nie pił. Zamawiał herbatę. W barze, wyobraża pan sobie?
+
+[odp2_k]
+W: Jedynym mężczyzną, który niczego ode mnie nie chciał. Nie mogłam tego znieść.
+
+[odp2_b]
+W: Swojego męża. I poranków.
+
+[odp2_p]
+W: Bo jest pan do niego podobny. Nie, to złe słowo. Niech pan o tym zapomni.
+
+[bar_po]
+W: Coś panu powiem i nie wezmę za to ani grosza. W Pamięci, w gabinecie za szybą, stoi biurko. Drugą szufladę trzeba mocno pociągnąć. Mój mąż nie umie niczego schować.
+T: Pani mężem jest Halski?
+W: Na papierze. Od siedmiu lat już tylko na papierze.
+-: Podała mi własnego męża na tacy. Powinienem był zapytać, dlaczego.
+
+[czeka]
+W: Moja propozycja jest aktualna. Janusz nie umie czekać. Ja umiem.
+
+[przed]
+W: Był pan już w gabinecie? Druga szuflada. Niech pan pociągnie, jakby był pan na kogoś zły.
+
+[nic]
+W: Znowu na mnie patrzysz, jakbym coś ukrywała.
+-: Mówiła o wszystkich, tylko nie o sobie. Muszę sprawdzić, gdzie była tamtej nocy.
+
+[ja]
+W: Już wiesz. Poznaję po tym, jak trzymasz kapelusz.
+T: Znała pani Wolskiego.
+W: Tomka. Pracował u mojego męża, a ja się nudziłam. Tak się zaczęło. A potem przestałam się nudzić.
+W: Kiedy weszłam do twojego biura, o mało nie uciekłam. Ten sam głos. Te same ręce.
+-: Poprawiła mi kołnierz. Pamiętałem ten gest. Nie, to on go pamiętał.
+W: Janusz go zabił. Oddaj go prokuratorowi, a ja dopilnuję, żeby nikt cię nie wyłączył. Wyjedziemy gdzieś, gdzie nie pada.
+
+[odp3_y]
+W: Bo jest piękne. Tylko nie pytaj za dużo.
+
+[odp3_n]
+-: Pierwszy raz spuściła wzrok.
+W: Wiem. Zawsze przychodził za wcześnie.
+
+[odp3_o]
+W: On też tak robił. Na początku.
+
+[ja_po]
+-: Chciałem jej wierzyć. I właśnie to mnie zaniepokoiło.
+
+[start]
+T: Mam jeszcze kilka pytań. O tamtą noc.
+W: Pytaj, kochany. Najwyżej skłamię.
+
+[z1]
+T: Kto to może potwierdzić?
+W: Książka. Kiepskie alibi, wiem.
+
+[z1_rekawiczka]
+T: To pani rękawiczka. Leżała za listwą windy przy Nadbrzeżnej, na piątym piętrze.
+-: Spojrzała na swoje dłonie, jakby chciała je policzyć.
+W: Siedem lat szukałam drugiej takiej pary.
+
+[z2]
+T: A skąd pani wie, że siedział w barze?
+W: Od ciebie. Sam mówiłeś.
+-: Nie mówiłem.
+
+[z2_liscik]
+T: „Dziś, 22.50, przy oknie. W.” I ślad szminki. Ten sam kolor co dzisiaj.
+W: Szmince jestem wierna. To już coś.
+
+[z2_rachunek]
+T: Zamówił dwie herbaty. Druga była dla pani.
+W: Nie znoszę herbaty. On zawsze o tym zapominał.
+
+[z3]
+T: Wszyscy to znaczy kto?
+W: Córka. Barman. Może trzy osoby. Nie był lubiany, był uczciwy.
+
+[z3_udzialy]
+T: Trzy dni później dostała pani połowę firmy. W podziękowaniu.
+W: Janusz był mi wdzięczny.
+T: Za co?
+W: Za milczenie. Wiesz, ile kosztuje kobieta, która umie milczeć?
+
+[z4]
+T: Często pani tam bywała?
+W: Raz albo dwa.
+
+[z4_bezpiecznik]
+T: Bezpieczniki są całe. Ktoś opuścił dźwignię na czwartym piętrze. Pani mąż stał wtedy na piątym.
+W: No proszę. Siedem lat i nikt na to nie wpadł.
+
+[z4_rekawiczka]
+T: Na pani rękawiczce jest kurz ze skrzynki bezpieczników. Tylko na palcach.
+W: Trzeba było ją wyrzucić. Ale była droga.
+
+[koniec]
+W: Zmęczyłeś mnie, kochany. Wróć, jak będziesz miał coś więcej niż przeczucia.
+
+[wyznanie]
+-: Zgasiła papierosa, chociaż dopiero go zapaliła.
+W: Janusz miał go tylko nastraszyć. Tak mi powiedział. Zgaś światło, Wero, po ciemku ludzie szybciej się zgadzają.
+W: Więc zgasiłam. Usłyszałam, jak spada, i wsiadłam do windy. Nawet nie spojrzałam w dół.
+T: I wzięła pani za to połowę firmy.
+W: Żeby kiedyś zabrać mu drugą. Zeznam przeciwko niemu, a ty dorzucisz resztę. Firma będzie moja i nikt nie wyłączy żadnego echa. Ani męża tej biednej Nadii, ani ciebie.
+W: Musisz tylko zapomnieć o jednej dźwigni.
+-: Najgorsze było to, że naprawdę miałem ochotę zapomnieć.
+
+[z1_prawa]
+T: Znalazłem to u pani w domu.{mam:rekawiczka| Lewa leżała w windzie na Nadbrzeżnej.| Tylko jedną, bez pary.}
+W: Byłeś w mojej sypialni? Mogłeś chociaż powiedzieć, sama bym cię zaprosiła.
+T: Gdzie pani zgubiła drugą?
+W: Trzeba było tę też wyrzucić.
+
+[z2_bilety]
+T: Kupił trzy bilety nad morze. Dla siebie, dla Leny i dla pani.
+W: Trzy? Czyli to chciał mi wtedy powiedzieć w tym barze.
+T: To jednak byliście umówieni.
+-: Pierwszy raz tego wieczoru nie wiedziała, co powiedzieć.
+
+[z3_lilie]
+T: Od siedmiu lat wysyła pani kwiaty na jego grób. Pierwsze trzy dni po śmierci.
+W: To chyba nic złego?
+T: Dokładnie wtedy dostała pani połowę firmy.
+W: Miałam wyrzuty sumienia. Zadowolony?

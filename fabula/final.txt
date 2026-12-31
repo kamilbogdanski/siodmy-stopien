@@ -1,0 +1,87 @@
+# Finał: odtworzenie nocy, oskarżenie i pytania Halskiego.
+# Zasady zapisu są w fabula/CZYTAJ.md. Kto wywołuje dany fragment, widać w pliku final.gd obok.
+
+[start]
+-: Przyszli wszyscy. Nadia i Marek stanęli w drzwiach mieszkania, Lena przy poręczy. {fakt:wera0|Na piątym otworzyła się winda i wysiedli Halscy. Stanęli obok siebie, ale nie razem.|Halski zszedł z piątego piętra.}
+H: Proszę bardzo, niech pan mówi. Mam godzinę.
+T: Wystarczy mi pół. Zacznijmy od początku.
+
+[nie_tak]
+-: Nie, coś mi się tu nie zgadza. {podpowiedz}
+
+[pokaz]
+T: A teraz pokażę wam, jak to wyglądało.
+
+[o1]
+T: 23.31, Halski wchodzi do domu. Wolski czeka na niego na piątym piętrze, z raportem w teczce.
+
+[o2]
+T: Rozmawiają. Wolski prosi, żeby Halski sam to zgłosił. Halski pyta, ile ma mu zapłacić.
+
+[o3a]
+T: 23.40, gaśnie światło. Halski stoi wtedy na piątym, więc to nie on. Dźwignię na czwartym opuszcza ktoś w czarnych rękawiczkach.
+
+[o3b]
+T: 23.40, gaśnie światło. Ktoś opuszcza dźwignię na czwartym piętrze. Halski zna ten budynek, bo Pamięć go kupiła.
+
+[o4]
+T: Wolski złapał się poręczy od spodu, stąd te rysy. Szarpnął Halskiego za rękaw i urwał mu spinkę. Potem spadł.
+
+[o5]
+-: Patrzyłem na siebie, jak leżę na półpiętrze. Nie wiem, jak to opisać.
+
+[o6]
+T: A ta trzecia osoba wsiada do windy. Na klatce jest ciemno, tylko w windzie się świeci. Tak jak na zdjęciu.
+W: Ładnie opowiadasz. Zupełnie jakbyś tam był.
+
+[kto]
+H: Ciekawa historia. I kto w nią uwierzy?
+L: Niech pan powie, kto to zrobił. Na głos.
+
+[halski]
+T: Janusz Halski.
+H: W sądzie zapytają pana o trzy rzeczy: dlaczego, jak i gdzie jest dowód. Proszę, słucham.
+
+[p1_tak]
+T: Przez ten raport. Dwieście dwanaście kopii bez zgody. Rano miał trafić do prokuratora.
+-: Lena spojrzała na Halskiego. On patrzył w podłogę.
+
+[p1_nie]
+H: To niczego nie wyjaśnia.
+
+[p2_tak]
+T: Własną kartą, o 23.31. Dziewięć minut później zgasło światło.
+H: Karty się pożycza, już panu mówiłem.
+
+[p2_nie]
+H: Byłem wtedy w domu. Nic, co pan pokazał, temu nie przeczy.
+
+[p3_tak]
+T: Spinka, która leżała pod siódmym stopniem. I zdjęcie z następnego ranka, na którym już jej pan nie ma.
+-: Odruchowo zakrył ręką mankiet.
+
+[p3_nie]
+H: Bardzo ładne. Tylko co to ma wspólnego ze mną?
+
+[wera_tak]
+T: Nie wszyscy. Światła nie zgasił pani mąż. Zgasiła je pani.
+-: Zdjęła rękawiczki, powoli, palec po palcu, i podała mi je jak komuś w szatni.
+W: Mówiłam ci, Janusz, że on jest dobry. Tego pierwszego też nie doceniłeś.
+
+[wera_nie]
+-: Nic nie powiedziałem. Wera ledwo widocznie skinęła mi głową.
+-: Nie wiedziałem, które z nas ma teraz dług u drugiego.
+
+[koniec]
+-: Halski usiadł na schodach, akurat na siódmym stopniu. Skrzypnęło.
+H: Jeśli pan z tym pójdzie do sądu, wyłączą wszystkie echa. Dwieście dwanaście osób w jedną noc. I pana też.
+L: Zrobię tak, jak pan zdecyduje. Pan, nie mój tata.
+
+[potwierdzenie]
+N: Ja to potwierdzę. Był tam. Zapytał mnie, ile chcę za milczenie.
+M: To te same buty. Poznaję kroki.
+
+[kania]
+-: Na dole trzasnęła brama. Po schodach wszedł sierżant Kania, w mundurze.
+P: Pan dyrektor zadzwonił do mnie tamtej nocy i kazał wpisać awarię światła. Powtórzę to w sądzie.
+P: Wtedy nie przyjechałem. To przynajmniej teraz.

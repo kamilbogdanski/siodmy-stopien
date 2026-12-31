@@ -1,0 +1,11 @@
+<script>
+async function mk(src,js,len,opt){
+ const sr=44100,O=new OfflineAudioContext(2,sr*len,sr);window.AudioContext=function(){return O};let s=src;
+ const z=(a,b)=>{if(!s.includes(a))throw Error('brak '+a);s=s.replace(a,b)};
+ z("tn < c.currentTime + 1.4",opt.mus?"tn < "+opt.mus:"false");z("mus.gain.value = 0;","mus.gain.value = .95;");z("mus.gain.linearRampToValueAtTime(0.95, c.currentTime + 3);","");
+ z("hg.gain.value = 0.006","hg.gain.value = "+(opt.hum||0));z("tn = c.currentTime + 0.3","tn = 0");z("setInterval(sched, 300)","window.SCH=sched");
+ z("rg.gain.setTargetAtTime(RA[r][0], c.currentTime, 0.6)","rg.gain.value = "+(opt.rain||0));z("rf.frequency.setTargetAtTime(RA[r][1], c.currentTime, 0.6)","rf.frequency.value = RA[r][1]");z("document.hidden ? c.suspend() : c.resume()","0");z("W: 215 }","W: 215, P: 118 }");
+ const snd=new Function(s+";return snd")();snd.init();if(opt.room)snd.room(opt.room);if(opt.mus)SCH();if(js)new Function('snd',js)(snd);
+ const b=await O.startRendering(),L=b.getChannelData(0),R=b.getChannelData(1),x=new Int16Array(L.length*2);for(let i=0;i<L.length;i++){x[i*2]=Math.max(-1,Math.min(1,L[i]))*32767;x[i*2+1]=Math.max(-1,Math.min(1,R[i]))*32767}
+ const u=new Uint8Array(x.buffer);let o='';for(let i=0;i<u.length;i+=32768)o+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(o)}
+</script>

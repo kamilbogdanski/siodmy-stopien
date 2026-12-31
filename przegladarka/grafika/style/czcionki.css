@@ -1,0 +1,70 @@
+@font-face {
+  font-family: 'Literata';
+  font-weight: 400;
+  font-style: normal;
+  src: url(../czcionki/literata-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+2010-2027;
+}
+@font-face {
+  font-family: 'Literata';
+  font-weight: 400;
+  font-style: normal;
+  src: url(../czcionki/literata-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02FF;
+}
+@font-face {
+  font-family: 'Literata';
+  font-weight: 400;
+  font-style: italic;
+  src: url(../czcionki/literata-400-kursywa-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+2010-2027;
+}
+@font-face {
+  font-family: 'Literata';
+  font-weight: 400;
+  font-style: italic;
+  src: url(../czcionki/literata-400-kursywa-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02FF;
+}
+@font-face {
+  font-family: 'Courier Prime';
+  font-weight: 400;
+  font-style: normal;
+  src: url(../czcionki/courier-prime-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+2010-2027;
+}
+@font-face {
+  font-family: 'Courier Prime';
+  font-weight: 400;
+  font-style: normal;
+  src: url(../czcionki/courier-prime-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02FF;
+}
+@font-face {
+  font-family: 'Courier Prime';
+  font-weight: 700;
+  font-style: normal;
+  src: url(../czcionki/courier-prime-700-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+2010-2027;
+}
+@font-face {
+  font-family: 'Courier Prime';
+  font-weight: 700;
+  font-style: normal;
+  src: url(../czcionki/courier-prime-700-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02FF;
+}
+@font-face {
+  font-family: 'Bodoni Moda';
+  font-weight: 700;
+  font-style: normal;
+  src: url(../czcionki/bodoni-moda-700-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+2010-2027;
+}
+@font-face {
+  font-family: 'Bodoni Moda';
+  font-weight: 700;
+  font-style: normal;
+  src: url(../czcionki/bodoni-moda-700-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02FF;
+}

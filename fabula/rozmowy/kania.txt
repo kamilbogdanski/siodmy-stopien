@@ -1,0 +1,122 @@
+# Rozmowy z postacią: kania
+# Zasady zapisu są w fabula/CZYTAJ.md. Kto wywołuje dany fragment, widać w pliku kania.gd obok.
+
+[pierwszy]
+P: Dobry wieczór. W czym mogę pomóc?
+-: Podniósł głowę i upuścił długopis.
+P: Przepraszam. Kogoś mi pan przypomina.
+T: Chodzi mi o sprawę sto czternaście. Wypadek na Nadbrzeżnej.
+P: To było siedem lat temu. Ta sprawa jest zamknięta.
+T: Wiem. Mam tylko parę pytań.
+
+[czek]
+T: Znalazłem książeczkę czekową Halskiego. Dostał pan od niego pięć tysięcy.
+-: Zdjął czapkę i położył ją na ladzie.
+P: Żona wtedy chorowała, a dach nam przeciekał. Wziąłem te pieniądze.
+P: Dach naprawiłem. Ale do dziś mi wstyd.
+
+[czeka]
+P: Pamiętam o wszystkim. Jak będę potrzebny, niech pan zadzwoni.
+
+[klucze_ma]
+P: Klucze pan ma, więcej nic tu nie zostało. Ja siedzę do szóstej, jakby co.
+
+[szuflada]
+P: Szuflada sto czternaście, w szafie z depozytem. Niech pan weźmie, co tam jest.
+
+[z1]
+T: Ktoś to sprawdził?
+P: No, chyba elektryk. Nie pamiętam, to było dawno.
+
+[z1_bezpiecznik]
+T: Byłem tam. Bezpieczniki są całe. Ktoś po prostu opuścił dźwignię.
+P: Może dozorca?
+T: Prawie o północy? I tylko na dwóch piętrach?
+-: Nie odpowiedział. Zaczął układać papiery, które już były ułożone.
+
+[z1_foto]
+T: To zdjęcie z waszych akt. Niech pan spojrzy w róg.
+P: To jest przycisk windy.
+T: Świeci się. Czyli prąd był.
+P: Rzeczywiście. Nikt mi nigdy tego nie pokazał.
+
+[z2]
+T: Od razu to znaczy kiedy?
+P: No, od razu. Może po kilku minutach, bo padało.
+
+[z2_dyzur]
+T: To pan pisał? Telefon za dwadzieścia pięć pierwsza, a radiowóz dopiero po pierwszej.
+-: Przeczytał to dwa razy.
+P: Ja pisałem. Powiedział mi, że nie ma się co spieszyć.
+
+[z2_zgloszenie]
+T: Dziewięć minut po północy ten człowiek jeszcze żył i mówił.
+P: Jak to żył? Mnie powiedzieli, że zginął na miejscu.
+P: Gdybym wiedział, sam wezwałbym karetkę.
+
+[z3]
+T: Nazwisko w aktach jest zamalowane. Nie zdziwiło to pana?
+P: Pierwsze słyszę.
+-: Mówił do mnie, ale ani razu nie spojrzał mi w twarz.
+
+[z3_kapelusz]
+-: Położyłem na ladzie kapelusz z karteczką w środku.
+P: Skąd pan to ma?
+P: Dobrze. Wolski, Tomasz Wolski. Pamiętam, sam wpisywałem to nazwisko.
+
+[z4]
+T: Od nikogo? Na pewno?
+P: Przecież mówię.
+
+[z4_czek]
+T: To książeczka czekowa Halskiego. Dzień po wypadku dostał pan pięć tysięcy.
+P: Żona wtedy chorowała, a dach nam przeciekał. Wziąłem te pieniądze.
+P: Dach naprawiłem. Ale do dziś mi wstyd.
+
+[koniec]
+P: Proszę już iść. Mam raport do napisania.
+-: Muszę wrócić z czymś konkretnym, wtedy będzie musiał mi odpowiedzieć.
+
+[pekl]
+-: Długo milczał.
+P: Zadzwonił Halski. Sam, osobiście. Powiedział, że był wypadek, awaria światła, i żebym tak wpisał.
+P: No to wpisałem. To był dyrektor Pamięci, a ja jestem zwykłym dyżurnym.
+T: I nie zapytał pan o nic?
+P: Nie. Dopiero jak odłożyłem słuchawkę, pomyślałem, że powinienem.
+
+[odp_m]
+P: Mogłem. To są trzy przecznice stąd. Myślę o tym, kiedy tamtędy idę.
+
+[odp_d]
+P: Bo pan pierwszy zapytał. Za rok idę na emeryturę i nie chcę tego ze sobą zabierać.
+
+[odp_p]
+P: Dziękuję. Myślałem, że będzie pan na mnie krzyczał.
+
+[pekl_po]
+P: W depozycie zostały jego klucze, szuflada sto czternaście. Dzwoniłem wtedy do rodziny, ale odebrało dziecko i nie wiedziałem, co powiedzieć.
+P: Niech pan je weźmie.
+
+[cmentarz]
+-: Przy alejce stał sierżant Kania. Był w mundurze i całkiem przemoczony.
+P: Czasem tu przychodzę. Ale jeszcze nigdy nie podszedłem do samego grobu.
+T: Dlaczego nie?
+P: Wstyd mi. Co ja mu powiem?
+-: Spojrzał na nazwisko na kamieniu, a potem na mnie.
+P: Wtedy przy ladzie od razu pana poznałem, ze zdjęć. Pomyślałem, że zwariowałem. Jest pan jego echem, prawda?
+T: Tak, jestem.
+
+[cmentarz_s]
+P: Mam powiedzieć, że wziąłem pieniądze?
+T: Że Halski kazał panu wpisać awarię.
+P: Dobrze. Powiem wszystko, o pieniądzach też. Niech pan tylko da znać, kiedy.
+
+[cmentarz_r]
+-: Podeszliśmy razem. Zdjął czapkę i przez chwilę stał bez słowa.
+P: Przepraszam, panie Wolski. Powinienem był wtedy przyjechać.
+P: Jak będzie pan potrzebował świadka, to przyjdę. Powiem, jak było.
+
+[cmentarz_z]
+T: Nie, dziękuję. Niech pan idzie do domu, bo się pan przeziębi.
+P: Zaraz pójdę.
+-: Kiedy się obejrzałem, dalej tam stał.
