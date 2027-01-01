@@ -50,6 +50,7 @@ window.GAME = {
   },
   hero: () => hero,
   podStopa,
+  kosc: BI,
   schodyTu,
   useHot,
   give,

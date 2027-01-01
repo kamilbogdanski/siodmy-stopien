@@ -21,6 +21,7 @@ var sila_reki := 0.0
 
 var _m := {chod = 0.0, mowa = 0.0, reka = 0.0}
 var _poza := ""
+var _u := NAN           ## numer stopnia w poprzedniej klatce
 var _eksp := 0.0
 var _mat: ShaderMaterial
 
@@ -102,7 +103,11 @@ func tik(dt: float, wnetrze: Wnetrze) -> bool:
 			# na schodach fazę chodu wyznaczają stopnie
 			var gdzie: float = drzewo.get("parameters/k_idzie/current_position") / czas_kroku * TAU
 			var o := stopy.poprawka_fazy(gdzie, kat)
-			tempo = lerpf(tempo, clampf(o / TAU * czas_kroku * 10.0, -2.0, 6.0), stopy.miejsce.k) if o != 0.0 else tempo
+			if o != 0.0:
+				# tempo stopni plus poprawka, dzięki temu ręce nie spóźniają się za nogami
+				var stopnie := 0.0 if is_nan(_u) else minf(absf(stopy.miejsce.u - _u), 0.5) / 2.0 / maxf(dt, 0.001) * czas_kroku
+				tempo = lerpf(tempo, clampf(stopnie + o / TAU * czas_kroku * 10.0, -2.0, 6.0), stopy.miejsce.k)
+		_u = stopy.miejsce.get("u", NAN)
 	drzewo.set("parameters/tempo/scale", tempo)
 	if poza != _poza:
 		_poza = poza

@@ -24,6 +24,7 @@ run(async (p) => {
           step(16.7); h.o.updateMatrixWorld(true); h.m.skeleton.update();
           const e = [];
           WB.forEach((L, k) => { let gl = -9, dol = 99, sx = 0, sy = 0; for (const i of L) { V.fromBufferAttribute(g.attributes.position, i); h.m.applyBoneTransform(i, V); h.m.localToWorld(V); const d = Math.min(...[[0, 0], [0.15, 0], [-0.15, 0], [0, 0.15], [0, -0.15]].map(([a, b]) => GAME.podStopa(V.x + a, V.y + b, h.o.position.z))) - V.z; if (d > gl) { gl = d; } dol = Math.min(dol, -d); } const m = h.bn[k ? 52 : 48].matrixWorld.elements; e.push(+gl.toFixed(2), +m[12].toFixed(2), +m[13].toFixed(2), +m[14].toFixed(2)); });
+          const H = h.bn[GAME.kosc('L Hand')].matrixWorld.elements; if (GAME.schodyTu(h.o.position.x, h.o.position.y)?.k > 0.9 && h.w > 0.95) PM.push((H[12] - h.o.position.x) * Math.sin(h.ang) - (H[13] - h.o.position.y) * Math.cos(h.ang));
           o.push([+h.o.position.x.toFixed(2), +h.o.position.y.toFixed(2), +h.o.position.z.toFixed(2), +h.sp.toFixed(1), ...e]);
         }
         return { o, k: !GAME.path().length && !h.sp };
@@ -36,8 +37,11 @@ run(async (p) => {
     if (process.env.D) console.log(W.filter((w, i) => i % +process.env.D == 0).map((w) => w.join('\t')).join('\n'));
     if (process.env.X) W.forEach((w, i) => { if (Math.max(w[4], w[8]) > 0.2) console.log('  ', i, w.join(' ')); });
     const wis = W.filter((w) => Math.max(w[4], w[8]) < -0.7).length; console.log('   klatek, w których obie stopy są ponad 7 cm nad stopniem:', wis);
-    if (gl > 0.35) zle = 1;
+    if (gl > 0.35) zle = 'but wchodzi w stopień';
+    // ręka ma się wahać w przód i w tył razem z krokiem (na płaskim ok. 4.6)
+    const reka = await p.evaluate(() => Math.max(...PM) - Math.min(...PM));
+    if (['dol-gora', 'gora-dol', 'gora2', 'dol2'].includes(n)) { console.log('   zakres ruchu lewej ręki:', reka.toFixed(1)); if (!(reka > 3)) zle = 'ręce nie ruszają się na schodach'; }
   }
-  if (zle) throw new Error('but wchodzi w stopień');
+  if (zle) throw new Error(zle);
 }, kat ? { width: 1280, height: 720 } : { width: 480, height: 300 }, { init: () => { const r = requestAnimationFrame.bind(window); let q = []; window.requestAnimationFrame = (f) => (window.reczne ? q.push(f) : r((t) => (window.reczne ? q.push(f) : f(t)))); window.step = (ms) => { window.czas += ms; const L = q; q = []; L.forEach((f) => f(window.czas)); }; } })
   .then(() => console.log('OK schody'), (e) => { console.log('BŁĄD', String(e).slice(0, 600)); process.exitCode = 1; });
