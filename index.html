@@ -2189,8 +2189,10 @@ class Fig {
       tk = (this.tk = ap(this.tk, this.torch ? 1 : 0, 7)),
       W = C.walk;
     // na schodach fazę kroku wyznaczają stopnie
-    this.ph += ((dt * this.sp) / (W.s * 10)) * 2 * Math.PI * (1 - this.fazaSchodow(sch, dt));
-    const wf = (this.ph / 2 / Math.PI) % 1,
+    // (osobno, bo fazaSchodow sama zmienia this.ph)
+    const naStopniach = this.fazaSchodow(sch, dt);
+    this.ph += ((dt * this.sp) / (W.s * 10)) * 2 * Math.PI * (1 - naStopniach);
+    const wf = (((this.ph / 2 / Math.PI) % 1) + 1) % 1, // faza bywa ujemna na schodach
       base = (this.pose == 'sit' && C.sit) || (this.pose == 'push' && C.push) || C.idle,
       tc = C.talk;
     this.u = (this.u + dt / base.d) % 1;
@@ -7466,6 +7468,7 @@ window.GAME = {
   },
   hero: () => hero,
   podStopa,
+  kosc: BI,
   schodyTu,
   useHot,
   give,
