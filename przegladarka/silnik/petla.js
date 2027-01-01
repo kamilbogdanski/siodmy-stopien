@@ -8,8 +8,8 @@ let last = performance.now(),
   px = [0, 0],
   near = null,
   snap = 1;
-// tło ma 2200 px szerokości, więc więcej niż ok. 2,3 mln pikseli nic nie dodaje, a spowalnia
-const gest = () => Math.max(0.55, Math.min(devicePixelRatio || 1, 2, Math.sqrt(2.3e6 / (W * Hh))) * (typeof prK == 'number' ? prK : 1));
+// telefony i tablety: do 2,3 mln pikseli. Komputery (DUZE w wnetrze.js): do 3,7 mln, czyli 2560 × 1440, z ostrzejszym tłem
+const gest = () => Math.max(0.55, Math.min(devicePixelRatio || 1, 2, Math.sqrt((DUZE ? 3.7e6 : 2.3e6) / (W * Hh))) * (typeof prK == 'number' ? prK : 1));
 function size() {
   W = innerWidth;
   Hh = innerHeight;
@@ -69,7 +69,7 @@ function frame(now) {
   last = now;
   if (raw < 0.25 && !document.hidden) {
     slow = lerp(slow, raw, 0.05);
-    if (slow > 0.0215 && prK > 0.5) {
+    if (slow > 0.0215 && prK > (DUZE ? 0.4 : 0.5)) {
       if (++wolno > 25) {
         prK *= 0.85;
         wolno = -40;

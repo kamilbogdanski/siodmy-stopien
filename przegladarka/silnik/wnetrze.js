@@ -8,6 +8,26 @@ const im = async (k, u) =>
     i.onerror = j;
     i.src = u;
   }));
+// Komputer z myszą dociąga ostrzejsze tła z folderu tla/ (te same obrazy co w Godocie). Telefon ich nie pobiera.
+const DUZE = !!A.duze && /^http/.test(location.protocol) && matchMedia('(hover: hover) and (pointer: fine)').matches;
+// podmienia teksturę na ostrzejszą, gdy się wczyta; bez pliku zostaje zwykła
+async function ostrzej(mat, plik) {
+  const i = new Image();
+  i.crossOrigin = 'anonymous';
+  i.src = `tla/${plik}.webp`;
+  try {
+    await i.decode();
+  } catch {
+    return;
+  }
+  const s = mat.map;
+  if (mat.stare || !s) return; // gracz zdążył wyjść do innego miejsca
+  const t = s.clone();
+  t.source = new T.Source(i);
+  t.needsUpdate = true;
+  mat.map = t;
+  s.dispose();
+}
 let RM = null,
   grp = null,
   hero = null,
@@ -34,6 +54,7 @@ async function loadRoom(id) {
     grp.traverse((o) => {
       o.geometry?.dispose();
       if (o.material) {
+        o.material.stare = 1;
         o.material.map?.dispose();
         o.material.dispose();
       }
@@ -107,6 +128,10 @@ async function loadRoom(id) {
   l.receiveShadow = true;
   grp.add(l);
   l.visible = false;
+  if (DUZE) {
+    ostrzej(bgM, id);
+    ostrzej(l.material, `${id}-kolor`);
+  }
   RM = { id, m, W, H, c, pick: d, lit: l, nav: m.nav };
   m.lights
     .map(([x, y, z, h, e]) => {

@@ -48,6 +48,13 @@ for (const n of POSTACIE) {
 }
 A.anim = json('postacie/ruch.json');
 
+// ostrzejsze tła dla komputerów: te same pliki co w Godocie, wczytywane dopiero po wejściu do wnętrza
+const tla = MIEJSCA.flatMap((n) => [
+  [`../scenografia/${n}/tlo.webp`, `${n}.webp`],
+  [`../scenografia/${n}/kolor.webp`, `${n}-kolor.webp`],
+]);
+A.duze = tla.every(([z]) => fs.existsSync(p(z))) ? 1 : 0;
+
 // głosy: osobne mp3 łączone w paczki, które gra dociąga po włączeniu lektora
 const spis = json('dzwiek/glosy/spis.json');
 const paczki = [];
@@ -75,6 +82,11 @@ const html =
 fs.rmSync(p('gotowe/glosy'), { recursive: true, force: true });
 fs.mkdirSync(p('gotowe/glosy'), { recursive: true });
 fs.writeFileSync(p('gotowe/index.html'), html);
+fs.rmSync(p('gotowe/tla'), { recursive: true, force: true });
+if (A.duze) {
+  fs.mkdirSync(p('gotowe/tla'));
+  for (const [z, d] of tla) fs.copyFileSync(p(z), p(`gotowe/tla/${d}`));
+}
 paczki.forEach((o, n) => fs.writeFileSync(p(`gotowe/glosy/g${n}.js`), `GLOSY(${n},${JSON.stringify(o)});`));
 console.log(
   `gotowe/index.html: ${(html.length / 1e6).toFixed(2)} MB, nagrań: ${spis.length - brak}${brak ? `, bez nagrania: ${brak}` : ''}`,

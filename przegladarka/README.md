@@ -1,6 +1,6 @@
 # Siódmy stopień: wersja przeglądarkowa
 
-Starsza wersja gry, na stronę internetową (Three.js). Główna wersja jest w Godocie, w folderze wyżej, i nie bierze danych stąd. Polecenia poniżej uruchamiaj w folderze `przegladarka/`. Każda część gry leży w osobnym folderze, więc żeby poprawić jedną, wystarczy otworzyć tylko ją.
+Starsza wersja gry, na stronę internetową (Three.js). Główna wersja jest w Godocie, w folderze wyżej, i nie bierze danych stąd. Ta wersja bierze z niej tylko ostrzejsze tła. Polecenia poniżej uruchamiaj w folderze `przegladarka/`. Każda część gry leży w osobnym folderze, więc żeby poprawić jedną, wystarczy otworzyć tylko ją.
 
 ## Co gdzie leży
 
@@ -50,7 +50,7 @@ Potrzebny jest tylko [Node.js](https://nodejs.org) 18 lub nowszy:
 node narzedzia/buduj.mjs
 ```
 
-Powstaje `gotowe/index.html` oraz folder `gotowe/glosy/`. Do grania potrzebny jest internet, bo bibliotekę Three.js strona pobiera z sieci.
+Powstaje `gotowe/index.html` oraz foldery `gotowe/glosy/` i `gotowe/tla/`. W `tla/` są ostrzejsze tła z Godota (`../scenografia/<miejsce>/tlo.webp` i `kolor.webp`). Pobierają je tylko komputery, po wejściu do danego miejsca, a obraz ma tam do 2560 × 1440. Po zmianie wyglądu wnętrza podmień więc oba tła. Strona z grą leży na gałęzi `gh-pages`. Do grania potrzebny jest internet, bo bibliotekę Three.js strona pobiera z sieci.
 
 ## Jak podmienić obraz
 
