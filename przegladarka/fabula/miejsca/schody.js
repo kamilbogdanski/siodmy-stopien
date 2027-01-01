@@ -32,6 +32,7 @@ const MIEJSCE_SCHODY = {
           return;
         }
         await zoom('kreda');
+        await widok('okno_schody', 'Widok z półpiętra');
         await talk(`-: Leżał twarzą do okna. Stąd widać dach naprzeciwko i kawałek nieba.
 -: ${knows('ja') ? 'Położyłem dłoń w obrysie dłoni. Pasowała co do milimetra.' : 'Przyłożyłem but do obrysu. Ten sam rozmiar. No cóż, popularny.'}`);
       },

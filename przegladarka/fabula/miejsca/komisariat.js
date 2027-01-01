@@ -80,6 +80,7 @@ P: Zepsuł się dawno temu. Miałem go oddać do naprawy.
       l: 'Zdjęcie w ramce',
       ...UKLAD_KOMISARIAT.punkty.kk_zdj,
       run: async () => {
+        await widok('zdj_uscisk', 'Zdjęcie w ramce');
         await talk(`-: Dyrektor Halski i komendant podają sobie ręce. Pod spodem podpis, że Pamięć kupiła komisariatowi nowe radiowozy.
 -: ${G.f.lena0 ? 'Lena mówiła, że on ma tu znajomych. Miała rację.' : 'Hojny człowiek.'}`);
       },

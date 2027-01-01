@@ -93,7 +93,7 @@ async function nadiaConf() {
   await talk(`T: O 00.09 był przytomny. O 00.14 zrobili mu skan. O 00.31 zmarł. A o 00.40 pani podpisała umowę.
 -: Nie zaprzeczyła. Postawiła przede mną filiżankę i tym razem nalała herbaty.
 N: Usłyszałam, jak spadł. Wyszłam ze świeczką. Leżał na półpiętrze i prosił, żeby zapalić światło.
-N: Pobiegłam do budki. Miałam tylko numer do nich, bo Marek był tam na miesiąc próbny.
+N: Pobiegłam do budki, bo w domu nie mieliśmy jeszcze telefonu. Miałam tylko numer do nich, bo Marek był tam na miesiąc próbny.
 N: Przyjechali bardzo szybko. Pomyślałam: dzięki Bogu. A oni zaczęli rozkładać kable.
 T: A Halski?
 N: Stał na schodach, w ciemności. Był tam już wcześniej. Zapytał, czy chcę, żeby Marek został na dłużej.

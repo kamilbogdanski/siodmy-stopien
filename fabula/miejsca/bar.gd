@@ -21,6 +21,7 @@ func punkt_men() -> void:
 	await rozmowa("bar.kreda")
 
 func punkt_pla1() -> void:
+	await ui.pokaz_widok("plakat", "Plakat turnieju")
 	await rozmowa("bar.plakat")
 
 func punkt_sto() -> void:

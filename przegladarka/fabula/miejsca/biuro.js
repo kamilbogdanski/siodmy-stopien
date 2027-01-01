@@ -78,6 +78,7 @@ K: I niech pan uważa na siódmy stopień. Skrzypi.
       l: 'Okno',
       ...UKLAD_BIURO.punkty.okno,
       run: async () => {
+        await widok('okno_biuro', 'Widok z okna');
         await talk(`-: Leje. O tej porze po ulicy chodzą już tylko ci, co muszą.
 -: Naprzeciwko wisi reklama firmy Pamięć: „Nikt nie musi odchodzić na dobre”. Podobno mają kolejkę na pół roku.`);
       },
@@ -96,6 +97,7 @@ K: I niech pan uważa na siódmy stopień. Skrzypi.
       l: 'Telewizor',
       ...UKLAD_BIURO.punkty.tv,
       run: async () => {
+        await widok('telewizor', 'Wiadomości');
         await talk(
           `-: W wiadomościach dyrektor Halski z Pamięci otwierał kolejny oddział. Uśmiechał się i poprawiał spinki przy mankietach.`,
         );

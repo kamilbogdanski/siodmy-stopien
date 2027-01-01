@@ -216,7 +216,7 @@ func _rysuj_kropki() -> void:
 		if c.osoba or c.ukryty or blisko:
 			_kropki.draw_circle(p, 9.5, Color(LAMPA, 0.2), true, -1, true)
 			_kropki.draw_circle(p, 4.5, LAMPA, true, -1, true)
-		elif c.obejrzany and c.przejscie == "":
+		elif c.obejrzany and not c.wyjscie:
 			_kropki.draw_circle(p, 4.5, Color("b5b0a6"), false, 1.5, true)
 		else:
 			_kropki.draw_circle(p, 8.5, Color("efe9df", 0.16), true, -1, true)
@@ -674,9 +674,14 @@ func _rozloz(rodzic: Control, klucze: Array, f: Callable, puste := false) -> Dic
 
 
 ## Duże zbliżenie dowodu z opisem.
-func pokaz_dowod(klucz: String, opis := "") -> void:
+## Obraz rzeczy, która nie jest dowodem: zdjęcie na ścianie, widok z okna. Opowiada o niej rozmowa zaraz po nim.
+func pokaz_widok(klucz: String, tytul: String) -> void:
+	await pokaz_dowod(klucz, "", tytul)
+
+
+func pokaz_dowod(klucz: String, opis := "", tytul := "") -> void:
 	g.blokuj(true)
-	var tekst: Array = Dowody.LISTA.get(klucz, ["Obrys kredą", ""])
+	var tekst: Array = [tytul, ""] if tytul != "" else Dowody.LISTA.get(klucz, ["Obrys kredą", ""])
 	var poprz := _otwarty
 	var e := _pelny(_z_shaderem("zaluzje", {jasny = Color("1d1410"), ciemny = Color("050405"), ognisko = Vector2(0.5, 0.4), paski = 0.015, rozmiar = _okno()}))
 	e.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -712,7 +717,7 @@ func pokaz_dowod(klucz: String, opis := "") -> void:
 	d.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	v.add_child(d)
 	d.grab_focus()
-	if opis == "":
+	if opis == "" and tytul == "":
 		Lektor.mow("I", tekst[0])
 		if tekst[1] != "":
 			Lektor.dopowiedz("I", tekst[1])
@@ -938,15 +943,26 @@ func nowe_miejsca(lista: Array) -> void:
 			Lektor.dopowiedz("I", "Nowe miejsce na mapie: " + n)
 
 
+## Samochodem jedzie się tylko tam, dokąd nie dojdzie się pieszo z Nadbrzeżnej.
+const DOJAZD := ["biuro", "lab", "komisariat", "sadowa", "willa", "cmentarz"]
+
+func samochod() -> void:
+	_lista_miejsc("Dokąd jedziemy?", DOJAZD.filter(func(m): return g.fabula.miejsca[m].otwarte()))
+
+
 func mapa() -> void:
 	_nowe.erase("mapa")
-	var t := _ekran("Dokąd teraz?", [], func(): pass)
+	_lista_miejsc("Dokąd teraz?", Fabula.MIEJSCA)
+
+
+func _lista_miejsc(tytul: String, lista: Array) -> void:
+	var t := _ekran(tytul, [], func(): pass)
 	var s := GridContainer.new()
 	s.columns = 4
 	s.add_theme_constant_override("h_separation", 17)
 	s.add_theme_constant_override("v_separation", 14)
 	t.add_child(s)
-	for id in Fabula.MIEJSCA:
+	for id in lista:
 		var wolno: bool = g.fabula.miejsca[id].otwarte()
 		var b := Button.new()
 		b.name = id

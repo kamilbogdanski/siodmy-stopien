@@ -53,7 +53,9 @@ func punkt_loz() -> void:
 	await rozmowa("sadowa.lozko")
 
 func punkt_rys() -> void:
+	await ui.pokaz_widok("rysunki", "Rysunki Leny")
 	await rozmowa("sadowa.rysunki")
 
 func punkt_okn() -> void:
+	await ui.pokaz_widok("okno_sadowa", "Widok z okna")
 	await rozmowa("sadowa.okno")

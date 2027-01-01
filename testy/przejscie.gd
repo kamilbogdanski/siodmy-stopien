@@ -59,7 +59,15 @@ func idz(id: String) -> void:
 					if c.odkryty: break
 				if not c.odkryty: printerr("NIE ODKRYTO ", id, " ", d, " kąt ", g.bohater.kat); c.odkryty = true
 				g.swiatlo_wlaczone = false
-			nn = 0; g.uzyj(c); await spokoj(); return
+			nn = 0; g.uzyj(c)
+			if id == "sam":  # samochód otwiera listę miejsc
+				var b: Node = null
+				while b == null:
+					await get_tree().process_frame
+					if is_instance_valid(ui._otwarty): b = ui._otwarty.find_child("biuro", true, false)
+				if ui._otwarty.find_child("bar", true, false): printerr("BAR NA LIŚCIE SAMOCHODU")
+				b.pressed.emit()
+			await spokoj(); return
 	printerr("BRAK ", id, " w ", Stan.pokoj, " ", g.cele.map(func(c): return c.id))
 func lacz(a: String, b: String) -> void:
 	await spokoj(); ui.tablica(); await get_tree().process_frame; ui._zaznacz(a); ui._zaznacz(b); var e = ui._otwarty; ui._polacz()

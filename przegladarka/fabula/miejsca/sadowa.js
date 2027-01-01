@@ -112,6 +112,7 @@ const MIEJSCE_SADOWA = {
       l: 'Rysunki',
       ...UKLAD_SADOWA.punkty.ss_rys,
       run: async () => {
+        await widok('rysunki', 'Rysunki Leny');
         await talk(`-: Dwa rysunki z podpisem „Lena”. Ona i tata nad morzem.
 -: Nawet na plaży narysowała go w kapeluszu.`);
       },
@@ -121,6 +122,7 @@ const MIEJSCE_SADOWA = {
       l: 'Okno',
       ...UKLAD_SADOWA.punkty.ss_okn,
       run: async () => {
+        await widok('okno_sadowa', 'Widok z okna');
         await talk(`-: Za oknem przystanek i stary kasztan. Zwykły widok.
 -: ${knows('ja') ? 'Stawał tu co rano i patrzył, czy Lena zdążyła na tramwaj.' : 'Nie wiem czemu, ale zrobiło mi się smutno.'}`);
       },

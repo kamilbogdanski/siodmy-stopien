@@ -98,7 +98,7 @@ run(
     await p.click('#start');
     const idle = async () => {
       await p.waitForTimeout(150);
-      await p.waitForFunction(() => window.ENDED || (!GAME.busy && !document.querySelector('#dlg.on')), { timeout: 60000, polling: 50 });
+      await p.waitForFunction(() => window.ENDED || (!GAME.busy && !document.querySelector('#title') && !document.querySelector('#dlg.on')), null, { timeout: 60000, polling: 50 });
     };
     await idle();
     const hot = async (id, a = {}) => {
@@ -218,7 +218,9 @@ run(
       await join('szuflada', 'kapelusz');
       await hot('wyj');
       await hot('wyj');
-      await hot('sam');
+      await idle();
+      await p.evaluate(() => GAME.useHot(GAME.hots.find((h) => h.id == 'sam')));
+      await p.click('#map.on [data-k="biuro"]');
       await hot('n_lena');
       await join('sekretarka', 'karta');
       var go = async (r) => {

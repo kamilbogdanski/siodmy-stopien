@@ -37,15 +37,17 @@ function pickClue(t) {
     open('pick');
   });
 }
-function zoom(k, cap) {
+// obraz rzeczy, która nie jest dowodem: zdjęcie na ścianie, widok z okna. Opowiada o niej rozmowa zaraz po nim
+const widok = (k, tytul) => zoom(k, '', tytul);
+function zoom(k, cap, tytul) {
   return new Promise((r) => {
     setBusy(1);
     $('#zoom img').src = A.clue[k];
-    const Z = CL[k] || ['Obrys kredą', ''];
+    const Z = tytul ? [tytul, ''] : CL[k] || ['Obrys kredą', ''];
     $('#zoom h3').textContent = Z[0];
     $('#zoom p').textContent = cap || Z[1];
     $('#zoom').classList.add('on');
-    if (!cap || cap == Z[1]) {
+    if (!tytul && (!cap || cap == Z[1])) {
       GL.say('I', Z[0]);
       Z[1] && GL.add('I', Z[1]);
     }
@@ -197,9 +199,21 @@ $('#bN').onclick = () => {
 };
 $('#bM').onclick = () => {
   $('#bM').classList.remove('new');
+  mapa('Dokąd teraz?', Object.keys(ROOMS));
+};
+// samochodem jedzie się tylko tam, dokąd nie dojdzie się pieszo z Nadbrzeżnej
+const DOJAZD = ['biuro', 'lab', 'komisariat', 'sadowa', 'willa', 'cmentarz'];
+const samochod = () =>
+  mapa(
+    'Dokąd jedziemy?',
+    DOJAZD.filter((k) => ROOMS[k].open()),
+  );
+function mapa(tytul, lista) {
   open('map');
+  $('#map h2').textContent = tytul;
   const b = $('#map .body');
-  b.innerHTML = `<div class="loc">${Object.entries(ROOMS)
+  b.innerHTML = `<div class="loc">${lista
+    .map((k) => [k, ROOMS[k]])
     .map(([k, r]) => {
       const o = r.open(),
         h = r.hint?.();
@@ -213,7 +227,7 @@ $('#bM').onclick = () => {
         if (q.dataset.k != G.room) await go(q.dataset.k);
       }),
   );
-};
+}
 document.querySelectorAll('[data-glos]').forEach(
   (b) =>
     (b.onclick = (e) => {

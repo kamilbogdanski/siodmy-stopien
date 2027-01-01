@@ -24,13 +24,18 @@ func punkt_dom() -> void:
 	await daj("domofon")
 
 func punkt_pla() -> void:
+	await ui.pokaz_widok("reklama", "Reklama Pamięci")
 	await rozmowa("ulica.reklama")
 
 func punkt_wit() -> void:
+	await ui.pokaz_widok("witryna", "Witryna baru")
 	await rozmowa("ulica.witryna")
 
 func punkt_gra() -> void:
 	await rozmowa("ulica.napis")
+
+func punkt_sam() -> void:
+	ui.samochod.call_deferred()
 
 func punkt_bra() -> void:
 	if fakt("kod"):

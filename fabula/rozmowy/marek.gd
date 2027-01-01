@@ -27,3 +27,5 @@ func rozmawiaj() -> void:
 	await daj("kroki")
 	Dzwiek.graj("telefon")
 	await rozmowa("marek.telefon")
+	await ui.pokaz_widok("telefon", "Telefon Nadii")
+	await rozmowa("marek.telefon_lena")

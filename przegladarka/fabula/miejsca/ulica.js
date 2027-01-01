@@ -39,6 +39,7 @@ const MIEJSCE_ULICA = {
       l: 'Reklama Pamięci',
       ...UKLAD_ULICA.punkty.pla,
       run: async () => {
+        await widok('reklama', 'Reklama Pamięci');
         await talk(`-: „Zostaw nam głos, twarz i trzy wspomnienia. Resztę uzupełnimy”. Tak robią echa, czyli kopie zmarłych.
 -: Według prawa echo nie jest człowiekiem. Nie może podpisać umowy ani zeznawać w sądzie.`);
       },
@@ -48,6 +49,7 @@ const MIEJSCE_ULICA = {
       l: 'Witryna baru',
       ...UKLAD_ULICA.punkty.wit,
       run: async () => {
+        await widok('witryna', 'Witryna baru');
         await talk(`-: W środku kilka osób. Każda siedzi przy innym stoliku i żadna z nikim nie rozmawia.`);
       },
     },
@@ -73,6 +75,14 @@ const MIEJSCE_ULICA = {
 -: Barman z naprzeciwka pewnie zna ten kod. Oni zawsze znają.`);
       },
     },
-    { id: 'sam', l: 'Wróć samochodem do biura', ...UKLAD_ULICA.punkty.sam, to: 'biuro' },
+    {
+      id: 'sam',
+      l: 'Samochód',
+      ...UKLAD_ULICA.punkty.sam,
+      wyjscie: 1,
+      run: async () => {
+        setTimeout(samochod, 50);
+      },
+    },
   ],
 };

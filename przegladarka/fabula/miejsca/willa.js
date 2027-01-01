@@ -16,6 +16,7 @@ const MIEJSCE_WILLA = {
       l: 'Portret nad kominkiem',
       ...UKLAD_WILLA.punkty.ww_por,
       run: async () => {
+        await widok('portret', 'Portret Wery');
         await talk(`-: Portret Wery, pewnie sprzed kilkunastu lat. Prawie się nie zmieniła.
 -: W kominku ktoś palił papiery. Został tylko kawałek listu z podpisem „Tomek”.`);
         G.f.popiol = 1;
@@ -27,6 +28,7 @@ const MIEJSCE_WILLA = {
       ...UKLAD_WILLA.punkty.ww_slu,
       run: async () => {
         G.f.slub = 1;
+        await widok('zdj_slubne', 'Zdjęcie ślubne');
         await talk(`-: Halski się uśmiecha, a Wera patrzy gdzieś w bok.
 -: Na ramce jest data ślubu, 12 czerwca. Dobrze wiedzieć.`);
       },
@@ -40,6 +42,7 @@ const MIEJSCE_WILLA = {
           await talk(`-: W sejfie nic więcej nie ma. Obraz powiesiłem z powrotem.`);
           return;
         }
+        await widok('sejf', 'Krzywo wiszący obraz');
         await talk(`-: Obraz wisiał krzywo, więc zajrzałem pod spód. Był tam sejf na cztery cyfry.
 -: Wera mówiła, że jej mąż nie umie niczego schować. Miała rację.`);
         for (;;) {
@@ -152,7 +155,8 @@ H: Wera? Kto mówi?
       l: 'Drzwi na taras',
       ...UKLAD_WILLA.punkty.ww_okn,
       run: async () => {
-        await talk(`-: Stąd widać całe miasto. Nadbrzeżna jest na dole, zaraz przy rzece.
+        await widok('okno_willa', 'Widok z tarasu');
+        await talk(`-: Stąd widać całe miasto. Nadbrzeżna jest na dole, tam, gdzie kiedyś płynęła rzeka.
 -: Halski od siedmiu lat codziennie patrzy na ten dom.`);
       },
     },

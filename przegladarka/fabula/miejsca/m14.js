@@ -37,6 +37,7 @@ N: Proszę to zdjąć. Słyszy pan? Proszę to zaraz zdjąć.`);
       l: 'Zdjęcia na ścianie',
       ...UKLAD_M14.punkty.fot,
       run: async () => {
+        await widok('zdj_nadia', 'Zdjęcia na ścianie');
         await talk(
           `-: Nadia i Marek nad jeziorem. Potem Nadia sama. Na nowszych zdjęciach znów są razem, tylko że ona się starzeje, a on nie.`,
         );
@@ -73,6 +74,7 @@ N: Proszę to zdjąć. Słyszy pan? Proszę to zaraz zdjąć.`);
       l: 'Okno',
       ...UKLAD_M14.punkty.okn,
       run: async () => {
+        await widok('okno_nadia', 'Widok z okna');
         await talk(`-: Z naprzeciwka świeci różowy neon, prosto w pokój. Nadia nie zasłania okna. Mówi, że woli widzieć, kto idzie.`);
       },
     },

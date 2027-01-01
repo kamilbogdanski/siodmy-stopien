@@ -14,17 +14,20 @@ func wejscie() -> void:
 		await rozmowa("willa.intro")
 
 func punkt_por() -> void:
+	await ui.pokaz_widok("portret", "Portret Wery")
 	await rozmowa("willa.portret")
 	ustal("popiol")
 
 func punkt_slu() -> void:
 	ustal("slub")
+	await ui.pokaz_widok("zdj_slubne", "Zdjęcie ślubne")
 	await rozmowa("willa.slub")
 
 func punkt_sej() -> void:
 	if mam("czek"):
 		await rozmowa("willa.sejf_pusty")
 		return
+	await ui.pokaz_widok("sejf", "Krzywo wiszący obraz")
 	await rozmowa("willa.sejf")
 	while true:
 		var c: String = await wybierz([["1701", "a"], ["1801", "b"], ["1206", "c"], ["Zostaw sejf", "x"]], "-", "To pewnie jakaś data. Tylko która?")
@@ -65,4 +68,5 @@ func punkt_sto() -> void:
 	await rozmowa("willa.kieliszki")
 
 func punkt_okn() -> void:
+	await ui.pokaz_widok("okno_willa", "Widok z tarasu")
 	await rozmowa("willa.taras")

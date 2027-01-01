@@ -16,9 +16,12 @@ def model(w=2):
     import gc; m.t3.tfmr.to(torch.bfloat16); gc.collect() # połowa pamięci
     m.t3.inference=bf(m.t3.inference); m.s3gen.flow.inference=bf(m.s3gen.flow.inference,1); return m
 def dlugosc(t): return .35+len(t)/14.5 # spodziewana długość w sekundach
-def koniec(a,r): # ucina ciszę i szum przed i po kwestii
-    n=int(.02*r); f=np.sqrt(np.mean(a[:len(a)//n*n].reshape(-1,n)**2,1)); g=np.nonzero(f>.045*np.percentile(f,95))[0]
-    return N.utnij(a[max(0,(g[0]-2)*n):(g[-1]+5)*n],r)
+def koniec(a,r): # ucina ciszę i szum przed i po kwestii; zostawia ciche spółgłoski na początku („W przedpokoju”) i lekko je podnosi
+    n=int(.02*r); f=np.sqrt(np.mean(a[:len(a)//n*n].reshape(-1,n)**2,1)); p=np.percentile(f,95); g=np.nonzero(f>.045*p)[0]; s0=g[0]
+    c=[i for i in range(max(0,s0-14),s0) if f[i]>.005*p]; s1=c[0] if c else s0; a=a.copy()
+    if c: q=np.ones(len(a)); q[:s0*n]=2.2; k=n//2; q[s0*n-k:s0*n]=np.linspace(2.2,1,k); a*=q.astype(a.dtype)
+    e1=max([i for i in range(g[-1],min(len(f),g[-1]+14)) if f[i]>.01*p]) # cichy koniec („znajomych”)
+    a=a[max(0,(s1-1)*n):(e1+4)*n].copy(); k=int(.01*r); a[:k]*=np.linspace(0,1,k); k=int(.03*r); a[-k:]*=np.linspace(1,0,k); return a
 def paczki(L,B): # ten sam głos i podobna długość, żeby nie liczyć na próżno
     G={}
     for x in L: G.setdefault((x[0]=='I',E[x[0]]),[]).append(x)

@@ -23,6 +23,7 @@ func punkt_kap() -> void:
 		await rozmowa("m14.kapelusz")
 
 func punkt_fot() -> void:
+	await ui.pokaz_widok("zdj_nadia", "Zdjęcia na ścianie")
 	await rozmowa("m14.zdjecia")
 
 func punkt_mag() -> void:
@@ -41,4 +42,5 @@ func punkt_kre() -> void:
 	await rozmowa("m14.kredens")
 
 func punkt_okn() -> void:
+	await ui.pokaz_widok("okno_nadia", "Widok z okna")
 	await rozmowa("m14.okno")

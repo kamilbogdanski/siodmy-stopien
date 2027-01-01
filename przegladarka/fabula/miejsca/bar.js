@@ -33,6 +33,7 @@ const MIEJSCE_BAR = {
       l: 'Plakat turnieju',
       ...UKLAD_BAR.punkty.pla1,
       run: async () => {
+        await widok('plakat', 'Plakat turnieju');
         await talk(`-: Turniej rzutek, dziś noc czterdziesta siódma. Chyba nikt nie zapisał, kiedy miał się skończyć.`);
       },
     },

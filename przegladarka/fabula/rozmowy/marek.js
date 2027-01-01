@@ -64,6 +64,10 @@ M: I winda jeszcze jechała. O nią nikt nie pytał.`);
   await give('kroki');
   G.f.lenaReady = 1;
   snd.ring();
-  await talk(`-: Zadzwonił mój telefon. Na wyświetlaczu był numer mojego własnego biura.
-L: Miał pan otwarte, więc weszłam. Czekam tu na pana. I niech pan nie dzwoni na policję, Halski ma tam znajomych.`);
+  await talk(`-: W przedpokoju zadzwonił telefon. Nadia odebrała, chwilę słuchała i podała mi słuchawkę.
+N: Do pana. Jakaś dziewczyna.`);
+  await widok('telefon', 'Telefon Nadii');
+  await talk(`T: Słucham. Kto mówi?
+L: Dzwonię z pana biura. Było otwarte, więc weszłam. Ten numer znalazłam w aktach na biurku.
+L: Niech pan przyjedzie, czekam tu na pana. I niech pan nie dzwoni na policję, Halski ma tam znajomych.`);
 }

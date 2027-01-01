@@ -17,6 +17,7 @@ class Cel:
 	var miejsce := Vector3.ZERO
 	var stan_przy := Vector3.ZERO
 	var przejscie := ""
+	var wyjscie := false  ## kropka jak przy przejściu, także gdy dokąd, wybiera gracz
 	var ukryty := false
 	var odkryty := false
 	var obejrzany := false
@@ -167,6 +168,7 @@ func odswiez() -> void:
 		c.miejsce = m.global_position
 		c.stan_przy = m.stan_przy
 		c.przejscie = m.przejscie
+		c.wyjscie = m.wyjscie or m.przejscie != ""
 		c.ukryty = m.ukryty
 		c.obejrzany = Stan.fakt("widziane_%s_%s" % [Stan.pokoj, m.name])
 		c.odkryty = m.ukryty and (odkryte.has(c.id) or c.obejrzany)

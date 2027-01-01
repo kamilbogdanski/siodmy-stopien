@@ -41,6 +41,7 @@ func punkt_zeg() -> void:
 	await rozmowa("komisariat.zegar")
 
 func punkt_zdj() -> void:
+	await ui.pokaz_widok("zdj_uscisk", "Zdjęcie w ramce")
 	await rozmowa("komisariat.zdjecie")
 
 func punkt_cel() -> void:

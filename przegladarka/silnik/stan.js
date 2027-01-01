@@ -87,7 +87,7 @@ function refresh() {
   hots = L.map((q) => {
     q = { ...q };
     const e = document.createElement('button');
-    e.className = 'h' + (q.npc ? ' npc' : q.to ? ' exit' : q.hid ? ' hid' : '') + (G.f['s_' + q.id] && !q.to && !q.npc ? ' seen' : '');
+    e.className = 'h' + (q.npc ? ' npc' : q.to || q.wyjscie ? ' exit' : q.hid ? ' hid' : '') + (G.f['s_' + q.id] && !q.to && !q.wyjscie && !q.npc ? ' seen' : '');
     e.innerHTML = `<span></span>`;
     e.firstChild.textContent = q.l;
     e.setAttribute('aria-label', q.l);

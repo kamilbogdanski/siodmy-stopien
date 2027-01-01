@@ -76,11 +76,12 @@ npx playwright install chromium
 npm test
 ```
 
-`npm test` składa grę i przechodzi ją od początku do zakończenia „Świadek ECHO-4”. Pozostałe zakończenia: `node testy/przejscie.cjs wolski szybko` (nazwy są w `zakonczenia/SCIEZKI.md`). Stopy na schodach: `node testy/schody.cjs`, dojście do punktów w nowych miejscach: `node testy/dojscia.mjs .`.
+`npm test` składa grę i przechodzi ją od początku do zakończenia „Świadek ECHO-4”. Pozostałe zakończenia: `node testy/przejscie.cjs wolski szybko` (nazwy są w `zakonczenia/SCIEZKI.md`). Lista miejsc po kliknięciu samochodu i obrazy przy oglądaniu: `node testy/samochod.cjs`. Stopy na schodach: `node testy/schody.cjs`, dojście do punktów w nowych miejscach: `node testy/dojscia.mjs .`.
 
 ## Licencje
 
 - Postacie i ruch: Microsoft Rocketbox Avatar Library, MIT (`postacie/LICENCJA-Microsoft-Rocketbox.md`).
 - Czcionki Bodoni Moda, Literata i Courier Prime: OFL (`grafika/czcionki/`).
 - Głosy: wygenerowane komputerowo modelem Chatterbox Multilingual (Resemble AI), MIT. Wzorce barwy głosu: Supertonic 3 (Supertone), OpenRAIL-M.
+- Samochód na ulicy: „1957 Buick Roadmaster”, autor: everhard (Sketchfab), licencja CC BY 4.0, przemalowany i ze zmienionymi światłami. Ten podpis musi zostać.
 - Informacje z `silnik/licencje.html` trafiają do złożonej gry i mają w niej zostać.

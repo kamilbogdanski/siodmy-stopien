@@ -175,7 +175,7 @@ omni_range = 11.7
 omni_attenuation = 2.0
 
 [node name="Lampa5" type="OmniLight3D" parent="Swiatla" unique_id=595303457]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0.5, 1.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0.6, 2.3)
 light_color = Color(1, 0.9019608, 0.6901961, 1)
 light_energy = 2.21
 light_size = 0.22
@@ -289,7 +289,7 @@ instance_shader_parameters/sila = 0.05
 mesh = SubResource("QuadMesh_amsq1")
 
 [node name="Poswiata9" type="MeshInstance3D" parent="Poswiaty" unique_id=1771326594]
-transform = Transform3D(5.824, 0, 0, 0, 3.64, 0, 0, 0, 1, 2.2, 0.4, 1.5)
+transform = Transform3D(5.824, 0, 0, 0, 3.64, 0, 0, 0, 1, 1.2, 0.4, 2.3)
 material_override = SubResource("ShaderMaterial_fsrrk")
 cast_shadow = 0
 instance_shader_parameters/barwa = Color(1, 0.9019608, 0.6901961, 1)
@@ -364,12 +364,12 @@ podpis = "Brama numer 7"
 stan_przy = Vector3(1.4, 0.2, -2.3)
 
 [node name="sam" type="Marker3D" parent="Punkty" unique_id=923505335]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 1.2, 1.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 1.2, 2.0)
 gizmo_extents = 0.2
 script = ExtResource("12_3myaf")
-podpis = "Wróć samochodem do biura"
-stan_przy = Vector3(2.6, 0.2, 0.6)
-przejscie = "biuro"
+podpis = "Samochód"
+stan_przy = Vector3(3.0, 0.2, 0.7)
+wyjscie = true
 
 [node name="Osoby" type="Node3D" parent="." unique_id=1298445548]
 

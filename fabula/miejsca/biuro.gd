@@ -43,12 +43,14 @@ func punkt_tab() -> void:
 	ui.tablica.call_deferred()
 
 func punkt_okno() -> void:
+	await ui.pokaz_widok("okno_biuro", "Widok z okna")
 	await rozmowa("biuro.okno")
 
 func punkt_kan() -> void:
 	await rozmowa("biuro.kanapa")
 
 func punkt_tv() -> void:
+	await ui.pokaz_widok("telewizor", "Wiadomości")
 	await rozmowa("biuro.telewizor")
 
 func punkt_wyj() -> void:

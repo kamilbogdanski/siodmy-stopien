@@ -22,7 +22,8 @@ func punkt_kre() -> void:
 		await fabula.final.zacznij()
 	else:
 		await ui.pokaz_dowod("kreda")
-		await rozmowa("schody.obrys")
+		await ui.pokaz_widok("okno_schody", "Widok z półpiętra")
+	await rozmowa("schody.obrys")
 
 func punkt_por() -> void:
 	await daj("porecz")
