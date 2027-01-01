@@ -94,6 +94,7 @@ Mysz: idź, obejrzyj, porozmawiaj. Przeciągnięcie przesuwa widok, kółko przy
 ## Licencje
 
 - Postacie i ruch: Microsoft Rocketbox Avatar Library, licencja MIT (`postacie/LICENCJA-Microsoft-Rocketbox.md`).
+- Zdjęcia z ludźmi: osoby wymyślone, obrazy zrobione w modelu Z-Image-Turbo (Tongyi-MAI, Apache 2.0) na podstawie własnych renderów.
 - Samochód na ulicy: „1957 Buick Roadmaster”, autor: everhard (Sketchfab), licencja CC BY 4.0, przemalowany i ze zmienionymi światłami. Ten podpis musi zostać.
 - Czcionki: Bodoni Moda, Literata i Courier Prime, licencja OFL (`grafika/czcionki/`).
 - Głosy: wygenerowane komputerowo modelem Chatterbox Multilingual firmy Resemble AI, licencja MIT. Wzorce barwy głosu: Supertonic 3 firmy Supertone, licencja OpenRAIL-M. Warto zostawić w grze informację, że to głosy syntetyczne.

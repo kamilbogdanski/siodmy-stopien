@@ -6,6 +6,7 @@ Rzeczy, z których powstała gra. Do uruchomienia gry nie są potrzebne. Plik `.
 - `glosy/`: `zbierz.py` wyszukuje teksty do nagrania, `lektor.py` nagrywa brakujące (opis: `glosy/STYL.md`), `nagraj.py` to obróbka i starszy sposób nagrywania, `klucz.py` liczy nazwy plików. Pracują na tekstach z `przegladarka/`. Teksty i nazwy nagrań w Godocie są takie same, więc nowe mp3 trzeba skopiować także do `dzwiek/glosy/`.
 - `godot/`: skrypty, którymi dane gry (wnętrza, postacie, dźwięki, teksty) zostały przeniesione do Godota.
 - `rendery/`: pełne rendery PNG z Blendera (wnętrza, dowody, kadry, portrety) i tekstury postaci.
+- `fotorealizm/`: zamienia szkice z Blendera w zdjęcia z prawdziwie wyglądającymi ludźmi (opis: `fotorealizm/CZYTAJ.md`). `blender/chwyt.py` układa dłoń detektywa na latarce.
 - `blender/`: skrypty Pythona do Blendera (moduł `bpy`).
 
 ## Skrypty przenoszące do Godota

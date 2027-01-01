@@ -1,4 +1,5 @@
 // ── nawigacja ──
+const ODSTEP = 5.5; // tak blisko (55 cm) detektyw podchodzi do innych, dalej ich omija
 const nav = {
   i: (x, y) => {
     const n = RM.nav,
@@ -10,12 +11,21 @@ const nav = {
     const i = this.i(x, y);
     return i < 0 ? -1 : RM.nav.z[i];
   },
+  // wysokość pola, na które można wejść; -1 to przeszkoda albo stojąca tam osoba
+  p: (i) => (i < 0 || RM.nav.b?.[i] ? -1 : RM.nav.z[i]),
+  // odległość do najbliższej osoby i zajęte przez nie pola
+  osoba: (x, y) => npcs.reduce((d, n) => Math.min(d, Math.hypot(x - n.f.o.position.x, y - n.f.o.position.y)), 1e9),
+  osoby() {
+    const n = RM.nav;
+    n.b = n.z.map((z, i) => (z >= 0 && this.osoba((i % n.w) + n.x, ((i / n.w) | 0) + n.y) < ODSTEP ? 1 : 0));
+    RM.rs = null;
+  },
   near(x, y, z) {
     const n = RM.nav;
     let bi = -1,
       bd = 1e9;
     for (let i = 0; i < n.z.length; i++)
-      if (n.z[i] >= 0) {
+      if (this.p(i) >= 0) {
         const a = (i % n.w) + n.x - x,
           b = ((i / n.w) | 0) + n.y - y,
           c = z == null ? 0 : (n.z[i] - z) * 1.5,
@@ -30,7 +40,7 @@ const nav = {
   path(x, y, g) {
     const n = RM.nav;
     let s = this.i(x, y);
-    if (s < 0 || n.z[s] < 0) s = this.near(x, y);
+    if (this.p(s) < 0) s = this.near(x, y);
     const N = n.z.length,
       G = new Float32Array(N).fill(1e9),
       F = new Int32Array(N).fill(-1),
@@ -79,8 +89,8 @@ const nav = {
             Y = cy + dy;
           if (X < 0 || Y < 0 || X >= n.w || Y >= n.h) continue;
           const k = Y * n.w + X;
-          if (n.z[k] < 0 || Math.abs(n.z[k] - n.z[c]) > 4) continue;
-          if (dx && dy && (n.z[cy * n.w + X] < 0 || n.z[Y * n.w + cx] < 0)) continue;
+          if (this.p(k) < 0 || Math.abs(n.z[k] - n.z[c]) > 4) continue;
+          if (dx && dy && (this.p(cy * n.w + X) < 0 || this.p(Y * n.w + cx) < 0)) continue;
           const q = G[c] + Math.hypot(dx, dy);
           if (q < G[k]) {
             G[k] = q;
@@ -106,9 +116,10 @@ const nav = {
   los(a, b) {
     const d = Math.hypot(b[0] - a[0], b[1] - a[1]),
       k = Math.ceil(d * 2);
-    let pz = this.z(...a);
+    const w = (x, y) => this.p(this.i(x, y));
+    let pz = w(...a);
     for (let i = 1; i <= k; i++) {
-      const z = this.z(lerp(a[0], b[0], i / k), lerp(a[1], b[1], i / k));
+      const z = w(lerp(a[0], b[0], i / k), lerp(a[1], b[1], i / k));
       if (z < 0 || Math.abs(z - pz) > 4) return false;
       pz = z;
     }
@@ -130,7 +141,7 @@ function reach() {
   const n = RM.nav,
     p = hero.o.position;
   let s = nav.i(p.x, p.y);
-  if (s < 0 || n.z[s] < 0) s = nav.near(p.x, p.y, p.z);
+  if (nav.p(s) < 0) s = nav.near(p.x, p.y, p.z);
   if (RM.rs?.has(s)) return RM.rs;
   const S = new Set([s]),
     q = [s];
@@ -148,7 +159,7 @@ function reach() {
         Y = y + b;
       if (X < 0 || Y < 0 || X >= n.w || Y >= n.h) continue;
       const k = Y * n.w + X;
-      if (n.z[k] >= 0 && !S.has(k) && Math.abs(n.z[k] - n.z[c]) <= 4) {
+      if (nav.p(k) >= 0 && !S.has(k) && Math.abs(n.z[k] - n.z[c]) <= 4) {
         S.add(k);
         q.push(k);
       }

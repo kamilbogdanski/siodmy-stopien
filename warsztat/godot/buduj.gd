@@ -118,7 +118,7 @@ func postacie() -> void:
 		var at := AnimationTree.new(); at.tree_root = t; dodaj(r, at, "Ruch", r); at.anim_player = at.get_path_to(ap); at.root_node = at.get_path_to(ap.get_node(ap.root_node)); at.active = false
 		if id == "tomasz":
 			var ba := BoneAttachment3D.new(); ba.bone_name = "R Hand"; sk.add_child(ba); ba.name = "Dlon"; ba.owner = r
-			var l := Node3D.new(); l.position = Vector3(0.536, -0.218, -0.215) * 0.1; l.quaternion = Quaternion(-0.3569, 0.1629, 0.5913, 0.7046).normalized(); ba.add_child(l); l.name = "Lampa"; l.owner = r
+			var l := Node3D.new(); l.position = Vector3(0.5987, 0.2166, -0.2684) * 0.1; l.quaternion = Quaternion(0.28716, 0.09589, -0.7733, -0.5571).normalized(); ba.add_child(l); l.name = "Lampa"; l.owner = r
 			for w in [["Trzonek", Color("17161a"), .017, .17, -.045, 0], ["Obudowa", Color("2c2a2e"), .028, .042, -.14, 0], ["Wylot", Color("fff0c8"), .022, .005, -.162, 1]]:
 				var o := MeshInstance3D.new(); var cy := CylinderMesh.new(); cy.top_radius = w[2] * .86; cy.bottom_radius = w[2]; cy.height = w[3]; o.mesh = cy; var sm := StandardMaterial3D.new(); sm.albedo_color = w[1]; sm.shading_mode = 0; if w[5]: sm.emission_enabled = true; sm.emission = w[1]; sm.emission_energy_multiplier = 3
 				o.material_override = sm; o.position.y = w[4]; o.cast_shadow = 0; l.add_child(o); o.name = w[0]; o.owner = r

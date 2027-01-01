@@ -28,7 +28,7 @@ N: Proszę to zdjąć. Słyszy pan? Proszę to zaraz zdjąć.
 -: Człowiek ledwo umarł, a Halski już miał gotową umowę.
 
 [okno]
--: Z naprzeciwka świeci różowy neon, prosto w pokój. Nadia nie zasłania okna. Mówi, że woli widzieć, kto idzie.
+-: Niżej świeci różowy neon baru, a na ulicy widać mój samochód. Nadia nie zasłania okna. Mówi, że woli widzieć, kto idzie.
 
 [nagranie]
 -: Włożyłem kasetę. Najpierw szum, brzęk szkła, gdzieś w tle szafa grająca. A potem odezwał się mój głos.

@@ -76,6 +76,7 @@ function refresh() {
       f.m.castShadow = true;
       npcs.push({ id: p.id, f, look: p.look, p });
     }
+  nav.osoby();
   const old = new Map(hots.map((q) => [q.id, q]));
   const L = [
     ...(r.hots || []).filter((q) => !q.if || q.if()),

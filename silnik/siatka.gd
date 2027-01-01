@@ -12,6 +12,7 @@ const PROG := 0.4  ## największa różnica wysokości między sąsiednimi polam
 @export var wysokosci: PackedFloat32Array  ## w metrach, wartość ujemna oznacza przeszkodę
 
 var _gwiazda: AStar2D
+var _zajete := {}  ## pola, na których stoją inne osoby
 
 
 func pole(p: Vector3) -> int:
@@ -30,7 +31,20 @@ func wysokosc(p: Vector3) -> float:
 
 
 func wolne(i: int) -> bool:
-	return i >= 0 and wysokosci[i] >= 0.0
+	return i >= 0 and wysokosci[i] >= 0.0 and not _zajete.has(i)
+
+
+## Zajmuje pola dookoła osób, żeby detektyw je omijał.
+func omijaj(miejsca: PackedVector3Array, odstep: float) -> void:
+	_przygotuj()
+	for i in _zajete:
+		_gwiazda.set_point_disabled(i, false)
+	_zajete.clear()
+	for m in miejsca:
+		for i in wysokosci.size():
+			if wysokosci[i] >= 0.0 and Vector2(m.x - punkt(i).x, m.z - punkt(i).z).length() < odstep:
+				_zajete[i] = true
+				_gwiazda.set_point_disabled(i, true)
 
 
 ## Najbliższe wolne pole. Różnica poziomów liczy się mocniej niż odległość w bok.
@@ -38,7 +52,7 @@ func najblizsze(p: Vector3) -> int:
 	var naj := -1
 	var d0 := INF
 	for i in wysokosci.size():
-		if wysokosci[i] < 0.0:
+		if not wolne(i):
 			continue
 		var q := punkt(i) - p
 		q.y *= 1.5
@@ -60,7 +74,7 @@ func osiagalne(p: Vector3) -> PackedInt32Array:
 	var k := 0
 	while k < kolejka.size():
 		for n in _gwiazda.get_point_connections(kolejka[k]):
-			if not byly.has(n):
+			if not byly.has(n) and wolne(n):
 				byly[n] = true
 				kolejka.append(n)
 		k += 1
@@ -90,8 +104,9 @@ func prosto(a: Vector3, b: Vector3) -> bool:
 	var k := ceili(Vector2(b.x - a.x, b.z - a.z).length() / POLE * 2.0)
 	var y := wysokosc(a)
 	for i in range(1, k + 1):
-		var n := wysokosc(a.lerp(b, float(i) / k))
-		if n < 0.0 or absf(n - y) > PROG:
+		var p := a.lerp(b, float(i) / k)
+		var n := wysokosc(p)
+		if not wolne(pole(p)) or absf(n - y) > PROG:
 			return false
 		y = n
 	return true
@@ -112,8 +127,8 @@ func _przygotuj() -> void:
 		if x + 1 < w: _polacz(i, i + 1)
 		if i + w < wysokosci.size():
 			_polacz(i, i + w)
-			if x + 1 < w and wolne(i + 1) and wolne(i + w): _polacz(i, i + w + 1)
-			if x > 0 and wolne(i - 1) and wolne(i + w): _polacz(i, i + w - 1)
+			if x + 1 < w and wysokosci[i + 1] >= 0.0 and wysokosci[i + w] >= 0.0: _polacz(i, i + w + 1)
+			if x > 0 and wysokosci[i - 1] >= 0.0 and wysokosci[i + w] >= 0.0: _polacz(i, i + w - 1)
 
 
 func _polacz(a: int, b: int) -> void:

@@ -99,8 +99,9 @@ function frame(now) {
         [dx, 0],
         [0, dy],
       ]) {
-        const z = nav.z(p.x + a * s * 2, p.y + b * s * 2);
-        if ((a || b) && z >= 0 && Math.abs(z - p.z) < 4.5) {
+        const z = nav.z(p.x + a * s * 2, p.y + b * s * 2),
+          o = nav.osoba(p.x + a * s, p.y + b * s);
+        if ((a || b) && z >= 0 && (o > ODSTEP || o > nav.osoba(p.x, p.y)) && Math.abs(z - p.z) < 4.5) {
           p.x += a * s;
           p.y += b * s;
           h.to = Math.atan2(a, -b);

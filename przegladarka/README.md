@@ -83,5 +83,6 @@ npm test
 - Postacie i ruch: Microsoft Rocketbox Avatar Library, MIT (`postacie/LICENCJA-Microsoft-Rocketbox.md`).
 - Czcionki Bodoni Moda, Literata i Courier Prime: OFL (`grafika/czcionki/`).
 - Głosy: wygenerowane komputerowo modelem Chatterbox Multilingual (Resemble AI), MIT. Wzorce barwy głosu: Supertonic 3 (Supertone), OpenRAIL-M.
+- Zdjęcia z ludźmi: osoby wymyślone, obrazy zrobione w modelu Z-Image-Turbo (Tongyi-MAI, Apache 2.0) na podstawie własnych renderów.
 - Samochód na ulicy: „1957 Buick Roadmaster”, autor: everhard (Sketchfab), licencja CC BY 4.0, przemalowany i ze zmienionymi światłami. Ten podpis musi zostać.
 - Informacje z `silnik/licencje.html` trafiają do złożonej gry i mają w niej zostać.

@@ -75,7 +75,7 @@ N: Proszę to zdjąć. Słyszy pan? Proszę to zaraz zdjąć.`);
       ...UKLAD_M14.punkty.okn,
       run: async () => {
         await widok('okno_nadia', 'Widok z okna');
-        await talk(`-: Z naprzeciwka świeci różowy neon, prosto w pokój. Nadia nie zasłania okna. Mówi, że woli widzieć, kto idzie.`);
+        await talk(`-: Niżej świeci różowy neon baru, a na ulicy widać mój samochód. Nadia nie zasłania okna. Mówi, że woli widzieć, kto idzie.`);
       },
     },
     { id: 'wyj', l: 'Wyjdź na klatkę', ...UKLAD_M14.punkty.wyj, to: 'schody' },

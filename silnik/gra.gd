@@ -4,6 +4,7 @@ extends Node3D
 ## Każda scena to zwykła funkcja z „await”, więc fabułę czyta się po kolei, z góry na dół.
 
 const SZYBKOSC := 1.5        ## metry na sekundę
+const ODSTEP := 0.55         ## tak blisko (w metrach) detektyw podchodzi do innych osób, dalej je omija
 const ZASIEG := 1.3          ## z jakiej odległości podświetla się kropka
 const AZYMUT := PI / 4.0
 const WZNIESIENIE := deg_to_rad(38.0)
@@ -154,6 +155,8 @@ func odswiez() -> void:
 		q.poza = o.get("poza", "stoi")
 		q.wpatrzony = o.get("wpatrzony", true)
 		osoby[o.id] = q
+	wnetrze.siatka.omijaj(PackedVector3Array(osoby.values().map(func(o): return o.position)), ODSTEP)
+	_pola.clear()
 	var odkryte := {}
 	for c in cele:
 		if c.odkryty:
@@ -289,11 +292,20 @@ func _klawisze(dt: float) -> float:
 			continue
 		_zmien_tempo(q, dt)
 		var y := wnetrze.siatka.wysokosc(bohater.position + q * _tempo * dt * 2.0)
-		if y >= 0.0 and absf(y - bohater.position.y) < 0.45:
+		var o := _do_osoby(bohater.position + q * _tempo * dt)
+		if y >= 0.0 and absf(y - bohater.position.y) < 0.45 and (o > ODSTEP or o > _do_osoby(bohater.position)):
 			bohater.position += q * _tempo * dt
 			bohater.kat_cel = atan2(q.x, q.z)
 			return _tempo
 	return 0.0
+
+
+## Odległość do najbliższej innej osoby, w poziomie.
+func _do_osoby(p: Vector3) -> float:
+	var d := INF
+	for o: Postac in osoby.values():
+		d = minf(d, Vector2(p.x - o.position.x, p.z - o.position.z).length())
+	return d
 
 
 func _po_drodze(dt: float) -> float:

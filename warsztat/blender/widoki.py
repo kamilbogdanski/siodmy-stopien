@@ -53,22 +53,29 @@ def okno_biuro():
     box(92,2,50,(-34,182,126),mat('#0c1418',.4,.5),bev=.5); decal('w_reklama',88,46,(-34,180.6,126),(pi/2,0,0),emit=2.5,r=.2); [nx(tube([(-34+q*34,186,96),(-34+q*34,186,108)],.8,mat('#14181a',.5,.6),res=1)) for q in(-1,0,1)]; al((-34,172,128),(-34,90,0),90000,'#2ad8f0',80,40)
     
     for sx,sy,sc_ in((-30,163,'#ffb45a'),(72,167,'#ff6a8a')):
-        box(26,1,16,(sx,sy,10),emat(sc_,.7),bev=0); [box(1,1.6,17,(sx+q*6.5,sy-.4,10),mat('#14100e',.5),bev=.1) for q in(-2,-1,0,1,2)]; box(28,1.6,3.4,(sx,sy-.5,3),mat('#1c1612',.6),bev=.1); mesh([(sx-15,sy-1,20),(sx+15,sy-1,20),(sx+15,sy-8,16.4),(sx-15,sy-8,16.4)],[(0,1,2,3)],mat('#5a1c22',.8),sm=False); [cyl(1.1,6,(sx+q*6.5,sy-1,8),mat('#120c0a',.9),n=16) for q in(-1.4,-.4,.5)]; al((sx,sy-6,14),(sx,sy-22,0),24000,sc_,20,6)
-    [latarnia(x,148,0,34,e=26000,d=-9) for x in(-96,-4,92)]; auto(34,104,k=-1); person(-48,148,0,17.5,.9,coat='#14181c',hood=1); person(18,62,0,17.5,2.6,coat='#1c1414',hood=1)
+        box(26,1,16,(sx,sy,10),emat(sc_,.7),bev=0); [box(1,1.6,17,(sx+q*6.5,sy-.4,10),mat('#14100e',.5),bev=.1) for q in(-2,-1,0,1,2)]; box(28,1.6,3.4,(sx,sy-.5,3),mat('#1c1612',.6),bev=.1); mesh([(sx-15,sy-1,20),(sx+15,sy-1,20),(sx+15,sy-8,16.4),(sx-15,sy-8,16.4)],[(0,1,2,3)],mat('#5a1c22',.8),sm=False); decal('w_bar',26,13.6,(sx,sy-.62,11),(pi/2,0,0),emit=1.6,r=.5); al((sx,sy-6,14),(sx,sy-22,0),24000,sc_,20,6)
+    [latarnia(x,148,0,34,e=26000,d=-9) for x in(-96,-4,92)]; auto(34,104,k=-1)
     random.seed(2); kam((0,-4,70),(-10,120,62),30); rama(7.6,8.6,sl=2,zal=0,dz=.4,krople=200)
     al((-60,90,150),(-40,190,50),160000,'#6a9ab8',70); al((70,90,20),(70,190,60),60000,'#ffb070',50)
 def okno_nadia():
-    import r_ulica; r_ulica.f(); [bpy.data.objects.remove(o) for o in list(bpy.context.scene.objects) if o.type=='CAMERA']
-    # druga strona ulicy widziana z czwartego piętra; neon baru świeci na różowo
-    for M in bpy.data.materials:
-        if M.name.startswith('n_neon1'): M.node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value=srgb('#ff3a98'); M.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=26
-    for o in bpy.context.scene.objects:
-        if o.type=='LIGHT' and o.data.type=='AREA' and abs(o.location.x+33)<1 and o.data.energy<20000: o.data.color=srgb('#ff3a98')[:3]; o.data.energy*=1.5
-    niebo('#1c2a44',.5); random.seed(6); B='#3a2c2a'; box(64,40,34,(-32,53,52),dirt(B,'#1a1210',.75,.9),bev=0); box(66,40,40,(33,53,54),dirt('#2c3438','#12181a',.75,.9),bev=0)
-    for x in range(-58,62,11):
-        for z in(42,57): c=random.choice(OKNA) if random.random()<.4 else None; box(5.4,.5,8.4,(x,32.7,z),emat(c,1) if c else mat('#0a1218',.08,coat=1),bev=0); box(6.6,1,.6,(x,32.4,z-4.6),mat('#4a4440',.7),bev=.05); box(.4,.7,8.4,(x,32.3,z),mat('#1a1410',.6),bev=0)
-    [blok(-170+i*46,150+R(0,80),R(34,46),40,R(90,190),c='#1c2c38',sc=1.5) for i in range(9)]; box(400,300,1,(0,100,-3),mat('#0c1012',.6),bev=0); [blok(q*88,52,54,40,76,c='#2c3438',sc=1.4) for q in(-1,1)]
-    person(-22,6,0,17,-.6,coat='#15191d',hood=1); random.seed(3); kam((-8,-84,62),(-14,26,26),42); rama(7.4,9,c='#3a2a1e',dz=.2,krople=120,swiatlo=('#ff9a50',70))
+    # mieszkanie Nadii jest nad barem: okno wychodzi na ulicę, na dole stoi samochód detektywa, naprzeciwko kamienice
+    import r_ulica; r_ulica.f(); S=bpy.context.scene; [bpy.data.objects.remove(o) for o in list(S.objects) if o.type=='CAMERA']
+    bpy.context.view_layer.update()
+    for o in list(S.objects):   # słup latarni zasłaniałby samochód; jej światło zostaje
+        if o.type=='MESH':
+            B=[o.matrix_world@Vector(c) for c in o.bound_box]
+            if min(b.x for b in B)>30 and max(b.x for b in B)<42 and min(b.y for b in B)>3 and max(b.y for b in B)<14: bpy.data.objects.remove(o)
+    niebo('#1c2a44',.5); box(400,300,1,(0,-100,-3),mat('#0c1012',.6),bev=0)
+    stare=set(S.objects); random.seed(12); box(300,16,1.6,(0,50,.2),tiles('#4a5050','#3c4444',4,.2,.03,.7),bev=.1)
+    for x,w,h,c in((-96,62,92,'#33302e'),(-34,60,74,'#3a2e2a'),(28,62,98,'#2c3840'),(92,62,80,'#3a302c')): blok(x,80,w,40,h,c=c,sc=1.25,p=.3,km=2)
+    for x,c in((-34,'#ffb45a'),(28,'#58d8e8')):
+        box(24,1,13,(x,60,8),emat(c,.6),bev=0); [box(.9,1.6,14,(x+q*6,59.4,8),mat('#14100e',.5),bev=.1) for q in(-2,-1,0,1,2)]; box(26,1.6,3,(x,59.3,2),mat('#1c1612',.6),bev=.1); mesh([(x-14,59,17),(x+14,59,17),(x+14,52,13.8),(x-14,52,13.8)],[(0,1,2,3)],mat('#5a1c22',.8),sm=False); al((x,54,12),(x,40,0),14000,c,18,6)
+    for x in(-64,62): latarnia(x,44,0,32,e=22000,d=-7)
+    e=bpy.data.objects.new('obrot',None); bpy.context.collection.objects.link(e); e.rotation_euler=(0,0,pi)
+    for o in set(S.objects)-stare-{e}:
+        if o.parent is None: o.parent=e
+    al((-14,30,24),(-14,0,0),26000,'#ff3a98',26,4)
+    random.seed(3); kam((22,29,60),(35,-34,8),33); rama(9.4,10.6,c='#3a2a1e',dz=.1,sl=2,krople=130,swiatlo=('#ff9a50',70))
 def drzewo(x,y,h,z=0):
     m=mat('#2c241e',.95,bump=.8,scale=3,var=.4)
     def g(p,d,l,r,n):
@@ -127,14 +134,22 @@ def okno_schody():
     nx(tube([(-160,y-30,92),(-40,y-26,84),(120,y-34,96)],.18,mat('#06080a')))
     o=ball(9,(74,520,420),mat('#f2ead2',1,emit=3.2),n=40); nx(o); al((90,60,260),(-20,y,80),900000,'#a8c8e8',60)
     random.seed(4); kam((0,0,20),(6,118,86),30); e=rama(6.8,9.2,c='#4a463e',parapet=0,krople=170,odl=15,swiatlo=('#3ac0a0',50))
-def witryna():
+def szyba():
+    # witryna baru: gotowe zdjęcie wnętrza (fotorealizm/) za mokrą szybą
+    world(.25,'#16303a'); random.seed(3); kam((0,-38,0),(0,0,0),30); e=rama(8.6,8.4,c='#161c1c',sl=0,krople=420,swiatlo=('#ff4a9a',70)); nx(decal('w_bar',37,23.8,(-1.2,-12,.2),(pi/2,0,0),emit=1.15))
+    al((0,-13,2),(0,-22,-9),900,'#4ad8d0',12,8)
+def w_bar():
+    witryna(0)
+def witryna(okno=1):
     # wnętrze baru z ulicy, przez mokrą szybę; każdy gość przy osobnym stoliku
     src=open('/tmp/mh/r_bar.py').read(); i=src.find("if __name__"); g=dict(globals()); exec(src[:i] if i>0 else src,g); a=g['start']; g['start']=lambda:None; g['bar'](); [bpy.data.objects.remove(o) for o in list(bpy.context.scene.objects) if o.type=='CAMERA']
-    world(.25,'#16303a'); random.seed(4)
-    for x,y,z,r,c,h in((4,29.5,2.4,0,'#39424c',0),(27,18,2.4,1.5,'#5a302a',0),(-6,10,-2.4,1.2,'#2c4038',1)): person(x,y,z+5.2 if 0 else z+4.6,17,r,coat=c,hood=h,sit=1)
-    person(-30,20,0,17.6,1.4,coat='#1a1c22'); random.seed(3); kam((2,-38,19),(4,14,7),30); rama(8.6,8.4,c='#161c1c',dz=0,sl=0,krople=330,swiatlo=('#ff4a9a',70))
+    world(.25,'#16303a'); random.seed(3); kam((2,-38,19) if okno else (2,-40,13),(4,14,7),30 if okno else 26); okno and rama(8.6,8.4,c='#161c1c',dz=0,sl=0,krople=330,swiatlo=('#ff4a9a',70))
+    # goście to te same modele ludzi co w grze; każdy przy osobnym stoliku
+    sys.modules['__main__'].__dict__.setdefault('cast2_',1); import h2
+    for n,x,y,z,r in GOSCIE: h2.human2(n,'f_sit_chair_idle_neutral_01' if r is not None else 'm_idle_neutral_01',40,(x,y,z),r or 0,None,1)
+GOSCIE=[('marek',4,30.8,1.9,0),('nadia',27,18,1.9,1.5),('kania',1.2,-13,0,1.4)]
 if __name__=='__main__':
-    n,q,spp=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]); start(); [bpy.data.objects.remove(o) for o in list(bpy.data.objects)]; random.seed(5); globals()[n](); s=bpy.context.scene; r=s.render; r.engine='CYCLES'; c=s.cycles; c.samples=spp; c.use_adaptive_sampling=True; c.adaptive_threshold=.03; c.use_denoising=True; c.max_bounces=6; c.sample_clamp_indirect=4; c.sample_clamp_direct=14; c.transparent_max_bounces=16; r.threads_mode='FIXED'; r.threads=int(os.environ.get('TH','2')); r.resolution_x=r.resolution_y=1080; r.resolution_percentage=q; r.image_settings.file_format='OPEN_EXR'; f=f'/tmp/mh/widok/{n}.exr'; r.filepath=f; bpy.ops.render.render(write_still=True)
+    n,q,spp=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]); start(); [bpy.data.objects.remove(o) for o in list(bpy.data.objects)]; random.seed(5); globals()[n](); s=bpy.context.scene; r=s.render; r.engine='CYCLES'; c=s.cycles; c.samples=spp; c.use_adaptive_sampling=True; c.adaptive_threshold=.03; c.use_denoising=True; c.max_bounces=6; c.sample_clamp_indirect=4; c.sample_clamp_direct=14; c.transparent_max_bounces=16; r.threads_mode='FIXED'; r.threads=int(os.environ.get('TH','2')); r.resolution_x=r.resolution_y=1080; r.resolution_y=694 if n=='w_bar' else 1080; r.resolution_percentage=q; r.image_settings.file_format='OPEN_EXR'; f=f'/tmp/mh/widok/{n}.exr'; r.filepath=f; bpy.ops.render.render(write_still=True)
     # poświata i ton jak we wnętrzach gry
     im=bpy.data.images.load(f); w,h=im.size; a=np.empty(w*h*4,np.float32); im.pixels.foreach_get(a); I=a.reshape(h,w,4)[...,:3].copy(); k=w/1080; hi=np.clip(I-.8,0,10)
     for sg,g in((2,.25),(8,.15),(26,.1),(70,.06)): I=I+cv2.GaussianBlur(hi,(0,0),sg*k)*g
