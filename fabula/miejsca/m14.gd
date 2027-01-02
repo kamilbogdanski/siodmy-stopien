@@ -11,7 +11,7 @@ func wskazowka() -> String:
 
 func ludzie() -> Array:
 	return [{id = "nadia", podpis = "Nadia", rozmowa = fabula.rozmowy.nadia.rozmawiaj},
-			{id = "marek", podpis = "Marek", rozmowa = fabula.rozmowy.marek.rozmawiaj}]
+			{id = "marek", wpatrzony = false, podpis = "Marek", rozmowa = fabula.rozmowy.marek.rozmawiaj}]
 
 func wejscie() -> void:
 	if raz("nadia0"):

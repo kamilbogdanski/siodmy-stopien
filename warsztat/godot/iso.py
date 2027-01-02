@@ -158,3 +158,4 @@ def go(n,fn,people=None,**k):
     render(n,q,int(sys.argv[2]) if len(sys.argv)>2 else 16,**k)
 def start():
     reset(); LIGHTS.clear(); GLOWS.clear(); EXPORT_SKIP.clear()
+exec(open('/tmp/mh/rek.py').read())

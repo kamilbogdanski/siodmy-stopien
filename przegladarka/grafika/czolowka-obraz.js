@@ -15,11 +15,48 @@ const film = (() => {
     P,
     sh(
       gl.FRAGMENT_SHADER,
-      `precision highp float;varying vec2 v;uniform sampler2D a,b,z,g;uniform vec4 c;uniform vec2 par;uniform float t,mx,k,rain,face,zoom,asp,flash;
+      `precision highp float;varying vec2 v;uniform sampler2D a,b,z,g;uniform vec4 c;uniform vec2 par;uniform vec4 dym;uniform float t,mx,k,rain,oddech,babelki,pyl,zoom,asp,flash;
 float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5453);}
 float rn(vec2 u,float s,float sp,float w){u.x+=u.y*.09;vec2 q=vec2(u.x*s,u.y*s*.055+t*sp);float cx=floor(q.x);q.y+=h(vec2(cx,3.))*37.;float cy=floor(q.y),r=h(vec2(cx,cy));if(r<.55)return 0.;vec2 f=vec2(fract(q.x),fract(q.y));return smoothstep(w,0.,abs(f.x-.2-.6*h(vec2(cx,cy+9.))))*smoothstep(0.,.2,f.y)*smoothstep(.75,.2,f.y);}
-void main(){vec2 u=c.xy+(vec2(v.x,1.-v.y)-.5)*c.zw/zoom;vec2 m=vec2(.5);float d=.5;vec2 q=u;for(int i=0;i<7;i++){d=face>.5?texture2D(a,q).a:texture2D(z,q).r;q=u-(par+(u-c.xy)*(zoom-1.)*.13)*(d-.35);}
-q=clamp(q,.002,.998);vec4 A=texture2D(a,q),B=texture2D(b,q);vec3 o;if(face>.5){vec2 w=u+par*.4;float sl=smoothstep(-.35,.55,sin(w.y*62.+w.x*2.));vec3 bg=mix(vec3(.05,.20,.24),vec3(.30,.05,.14),smoothstep(.55,.95,w.x))*sl*smoothstep(.36,.62,w.x)*smoothstep(1.05,.8,w.x)*smoothstep(.05,.3,w.y)*smoothstep(.98,.6,w.y)*.85+vec3(.010,.014,.018);vec4 m4=mix(A,B,mx);o=mix(bg,m4.rgb,m4.a);}else o=mix(A.rgb,B.rgb,mx);
+float sz(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}
+float fb(vec2 p){return sz(p)*.5+sz(p*2.1+7.)*.3+sz(p*4.3+3.)*.2;}
+float tuba(vec2 q,float x){return smoothstep(.072,.05,abs(q.x-x))*smoothstep(.355,.42,q.y)*smoothstep(.765,.70,q.y);}
+float kula(vec2 p,float s){vec2 c=floor(p);vec2 f=fract(p)-.5-.3*(vec2(h(c+s),h(c+s+5.))-.5);float r=.05+.11*h(c+s+9.);return h(c+s+2.)<.55?0.:smoothstep(.05,.0,abs(length(f)-r))*.7+smoothstep(.06,.0,length(f+r*.4));}
+void main(){vec2 u=c.xy+(vec2(v.x,1.-v.y)-.5)*c.zw/zoom;float d=.5;vec2 q=u;for(int i=0;i<7;i++){d=texture2D(z,q).r;q=u-(par+(u-c.xy)*(zoom-1.)*.13)*(d-.35);}
+float postac = smoothstep(0.45, 0.8, d) * oddech;
+q += vec2(0.0007 * sin(t * 0.5), 0.0021 * sin(t * 1.45)) * postac;
+float w_tubie = 0.0;
+if (babelki > 0.0) {
+  for (int i = 0; i < 3; i++) {
+    float fi = float(i);
+    float m = tuba(q, 0.287 + 0.2133 * fi);
+    w_tubie += m;
+    q += vec2(0.0034 * sin(t * 0.55 + fi * 2.1 + q.y * 4.0), 0.0042 * sin(t * 0.42 + fi * 1.7)) * m * babelki;
+  }
+}
+q = clamp(q, 0.002, 0.998);
+vec3 o = mix(texture2D(a,q).rgb, texture2D(b,q).rgb, mx);
+if (w_tubie > 0.0) {
+  vec2 gg = vec2(q.x * 1.777 + 0.004 * sin(q.y * 40.0 + t), q.y);
+  float s = kula(gg * 26.0 + vec2(0.0, t * 1.9), 1.0) * 0.5 + kula(gg * 44.0 + vec2(3.0, t * 2.6), 4.0) * 0.35;
+  o += s * w_tubie * babelki * vec3(0.30, 0.62, 0.70) * (0.25 + o);
+}
+if (dym.z > 0.0) {
+  vec2 r = (q - dym.xy) * vec2(1.777, 1.0);
+  float wys = -r.y;
+  float sr = (sz(vec2(wys * 5.0 - t * 0.45, 1.0)) - 0.5) * max(wys, 0.0) * 1.1;
+  float sze = 0.006 + max(wys, 0.0) * dym.w;
+  float m = exp(-pow((r.x - sr) / sze, 2.0)) * smoothstep(0.0, 0.02, wys) * smoothstep(0.62, 0.08, wys);
+  float n = 1.0 - abs(2.0 * fb(vec2(r.x * 11.0 + wys * 2.0, wys * 6.0 - t * 0.38)) - 1.0);
+    o = mix(o, vec3(0.40, 0.50, 0.54), m * n * n * n * dym.z * 0.75);
+}
+if (pyl > 0.0) {
+  vec2 gg = q * vec2(1.777, 1.0) * 17.0 + vec2(t * 0.11 + 0.3 * sin(t * 0.3), t * 0.07);
+  vec2 cc = floor(gg);
+  vec2 f = fract(gg) - 0.2 - 0.6 * vec2(h(cc), h(cc + 4.0));
+  float s = smoothstep(0.055, 0.0, length(f)) * step(0.5, h(cc + 8.0)) * (0.5 + 0.5 * sin(t * 0.9 + 40.0 * h(cc + 2.0)));
+  o += s * pyl * (o * 1.6 + 0.03);
+}
 o*=k;if(rain>0.){vec2 r=vec2(v.x*asp,1.-v.y);float s=rn(r,46.,-2.6,.10)*.5+rn(r+3.1,85.,-2.0,.12)*.3+rn(r+7.7,21.,-3.4,.05)*.45;o+=s*rain*(vec3(.10,.13,.15)+o*.7);}
 o+=flash*vec3(.35,.42,.5)*(o+.06);float e=length((v-.5)*vec2(1.05,1.15));o*=1.-smoothstep(.38,.85,e)*.75;gl_FragColor=vec4(o,1.);}`,
     ),
@@ -35,7 +72,7 @@ o+=flash*vec3(.35,.42,.5)*(o+.06);float e=length((v-.5)*vec2(1.05,1.15));o*=1.-s
   gl.vertexAttribPointer(gl.getAttribLocation(P, 'p'), 2, gl.FLOAT, false, 0, 0);
   const U = (n) => gl.getUniformLocation(P, n),
     u = {};
-  for (const n of ['c', 'par', 't', 'mx', 'k', 'rain', 'face', 'zoom', 'asp', 'flash', 'a', 'b', 'z', 'g']) u[n] = U(n);
+  for (const n of ['c', 'par', 't', 'mx', 'k', 'rain', 'dym', 'oddech', 'babelki', 'pyl', 'zoom', 'asp', 'flash', 'a', 'b', 'z', 'g']) u[n] = U(n);
   ['a', 'b', 'z', 'g'].forEach((n, i) => gl.uniform1i(u[n], i));
   const TX = {};
   const tx = (k) =>
@@ -67,7 +104,17 @@ o+=flash*vec3(.35,.42,.5)*(o+.06);float e=length((v-.5)*vec2(1.05,1.15));o*=1.-s
     biuro: ['biuro', 'biuro', 'biuro_z', 0.64],
     miasto: ['miasto', 'miasto', 'miasto_z', 0.5],
     tuby: ['tuby', 'tuby', 'tuby_z', 0.497],
-    twarz: ['t_cien', 't_swiatlo', 'biuro_z', 0.31],
+    twarz: ['t_cien', 't_swiatlo', 'twarz_z', 0.31],
+  };
+  // co żyje w kadrze: dym [skąd x, y, siła, rozchodzenie się], oddech postaci, bąbelki w tubach, pył w świetle
+  const ZYCIE = {
+    miasto: { oddech: 1.3 },
+    tuby: { babelki: 1 },
+    budka: { oddech: 1 },
+    klatka: { oddech: 1, pyl: 1 },
+    kreda: { pyl: 1 },
+    biuro: { oddech: 0.8, dym: [0.516, 0.37, 1, 0.16] },
+    twarz: { oddech: 1.2, dym: [0.1, 0.98, 0.7, 0.22] },
   };
   let cur = null,
     on = 1,
@@ -109,14 +156,16 @@ o+=flash*vec3(.35,.42,.5)*(o+.06);float e=length((v-.5)*vec2(1.05,1.15));o*=1.-s
       gl.activeTexture(gl.TEXTURE0 + i);
       gl.bindTexture(gl.TEXTURE_2D, t);
     });
+    const ZY = ZYCIE[cur.n];
+    gl.uniform4f(u.dym, ...(ZY.dym || [0, 0, 0, 0]));
+    for (const n of ['oddech', 'babelki', 'pyl']) gl.uniform1f(u[n], ZY[n] || 0);
     gl.uniform4f(u.c, cx, cy, vw, vh);
-    const gk = cur.n == 'twarz' ? 1 : 0.38;
+    const gk = 0.38;
     gl.uniform2f(u.par, gk * (f.dx || 0) + (cur.mouse ? mo[0] * 0.022 : 0), gk * (f.dy || 0) + (cur.mouse ? mo[1] * 0.014 : 0));
     gl.uniform1f(u.t, (now / 1000) % 600);
     gl.uniform1f(u.mx, f.mx || 0);
     gl.uniform1f(u.k, f.k ?? 1);
     gl.uniform1f(u.rain, f.rain || 0);
-    gl.uniform1f(u.face, cur.n == 'twarz' ? 1 : 0);
     gl.uniform1f(u.zoom, z);
     gl.uniform1f(u.asp, asp);
     gl.uniform1f(u.flash, f.flash || 0);

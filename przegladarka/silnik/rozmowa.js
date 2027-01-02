@@ -33,6 +33,7 @@ function panel(on, w) {
   $('#dlg').classList.toggle('on', !!on);
   if (!on) {
     $('#por').classList.add('off');
+    PORTRET.schowaj();
     FIGS.forEach((f) => (f.say = 0));
   }
 }
@@ -42,9 +43,7 @@ async function say(w, t, o = {}) {
   panel(1);
   $('#who').textContent = o.name ?? n;
   const po = $('#por');
-  if (p) {
-    po.src = A.por[p];
-  }
+  if (p) PORTRET.pokaz(p);
   po.classList.toggle('off', !p);
   $('#dlg').classList.toggle('p', !!p);
   const x = $('#txt');
@@ -52,6 +51,8 @@ async function say(w, t, o = {}) {
   $('#ch').innerHTML = '';
   if (!GL.on) snd.talk(w);
   if (!o.cicho) GL.say(w, t);
+  if (p) PORTRET.mow(w, t);
+  else PORTRET.schowaj();
   const spk = npcs.find((q) => q.id == p)?.f;
   focus = spk ? spk.o.position : null;
   FIGS.forEach((f) => (f.say = f == (spk || (p == 'tomasz' ? hero : 0)) ? 1 : 0));

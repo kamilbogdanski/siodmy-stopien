@@ -17,12 +17,21 @@ var przechyl := 0.0
 var spojrzenie := NAN   ## kąt głowy względem ciała
 var wpatrzony := true   ## czy odwraca się do detektywa
 var faza := 0.0
+var slucha := false      ## słucha w rozmowie i czasem przytakuje
+var glos := 0.0         ## siła głosu w tej chwili, od ust na portrecie
 var sila_reki := 0.0
 
 var _m := {chod = 0.0, mowa = 0.0, reka = 0.0}
 var _poza := ""
 var _u := NAN           ## numer stopnia w poprzedniej klatce
 var _eksp := 0.0
+var _obrot := 0.0       ## prędkość obracania się
+var _vg := 0.0          ## prędkość obrotu głowy
+var _v0 := 0.0
+var _rozped := 0.0
+var _przechyl := 0.0
+var _kiw := 0.0
+var _t := randf() * 100.0
 var _mat: ShaderMaterial
 
 @onready var drzewo: AnimationTree = $Ruch
@@ -53,6 +62,7 @@ func ustaw(p: Vector3, k := 0.0) -> Postac:
 	position = p
 	kat = k
 	kat_cel = k
+	_obrot = 0.0
 	return self
 
 
@@ -80,12 +90,14 @@ func warstwa(nr: int) -> void:
 
 ## Zwraca true, gdy stopa właśnie dotknęła podłogi.
 func tik(dt: float, wnetrze: Wnetrze) -> bool:
-	kat += wrapf(kat_cel - kat, -PI, PI) * minf(1.0, dt * 9.0)
+	# obrót jak na sprężynie: ciało rusza łagodnie i łagodnie hamuje
+	_obrot += (wrapf(kat_cel - kat, -PI, PI) * 100.0 - 20.0 * _obrot) * dt
+	kat += _obrot * dt
 	if poza == "lezy":
 		basis = Basis(Vector3.UP, kat) * Basis(Vector3.RIGHT, -PI / 2)
 	else:
 		basis = Basis(Vector3.BACK, przechyl) * Basis(Vector3.UP, kat)
-	_m.chod = lerpf(_m.chod, 1.0 if predkosc > 0.0 else 0.0, minf(1.0, dt * 8.0))
+	_m.chod = lerpf(_m.chod, (clampf(predkosc / 0.9, 0.45, 1.0) if is_nan(_u) else 1.0) if predkosc > 0.0 else 0.0, minf(1.0, dt * 7.0))
 	_m.mowa = lerpf(_m.mowa, 1.0 if mowi and predkosc == 0.0 else 0.0, minf(1.0, dt * 3.5))
 	_m.reka = lerpf(_m.reka, 1.0 if latarka else 0.0, minf(1.0, dt * 7.0))
 	sila_reki = _m.reka
@@ -114,7 +126,9 @@ func tik(dt: float, wnetrze: Wnetrze) -> bool:
 		drzewo.set("parameters/poza/transition_request", poza)
 	if glowa:
 		var c := 0.0 if is_nan(spojrzenie) or poza == "lezy" else clampf(spojrzenie, -0.95, 0.95)
-		glowa.kat = lerpf(glowa.kat, c, minf(1.0, dt * 4.0))
+		_vg += ((c - glowa.kat) * 42.0 - 13.0 * _vg) * dt
+		glowa.kat += _vg * dt
+		_zycie(dt)
 	if lampa:
 		lampa.visible = _m.reka > 0.35
 	# Ekspozycja: jasne miejsca nie przepalają twarzy, ciemne nie zamieniają jej w plamę.
@@ -129,3 +143,19 @@ func tik(dt: float, wnetrze: Wnetrze) -> bool:
 	else:
 		faza += dt * predkosc / dlugosc_kroku * TAU
 	return predkosc > 0.0 and signf(przed) != signf(sin(faza))
+
+
+## Drobny ruch, którego nie ma w nagraniu: oddech, przechył w zakręcie, pochylenie przy ruszaniu, kiwanie głową.
+func _zycie(dt: float) -> void:
+	_t += dt
+	_rozped = lerpf(_rozped, clampf((predkosc - _v0) / maxf(dt, 0.004) / 4.0, -1.0, 1.0), minf(1.0, dt * 6.0))
+	_v0 = predkosc
+	_przechyl = lerpf(_przechyl, clampf(-_obrot * 0.035, -0.09, 0.09) * _m.chod, minf(1.0, dt * 5.0))
+	var k := (glos if mowi else 0.0) * 0.11 * float(_m.mowa)
+	if slucha:
+		k += 0.045 * maxf(0.0, sin(_t * 1.9) * sin(_t * 0.43))
+	_kiw = lerpf(_kiw, k, minf(1.0, dt * 8.0))
+	glowa.wlaczone = poza != "lezy" and poza != "spada"
+	glowa.pochyl = 0.016 * sin(_t * 1.55) * (1.0 - _m.chod * 0.6) + _rozped * 0.07 + _m.chod * 0.02
+	glowa.bok = _przechyl + 0.018 * sin(_t * 0.37) * (1.0 - _m.chod)
+	glowa.kiw = _kiw

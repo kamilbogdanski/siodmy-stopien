@@ -160,6 +160,8 @@ const q1 = new T.Quaternion(),
     const s = a.dot(b) < 0 ? -1 : 1;
     return a.set(a.x + (b.x * s - a.x) * t, a.y + (b.y * s - a.y) * t, a.z + (b.z * s - a.z) * t, a.w + (b.w * s - a.w) * t).normalize();
   };
+const OBROT = 10,
+  EU = new T.Euler();
 class Fig {
   constructor(id) {
     const G = charGeo(id),
@@ -232,6 +234,8 @@ class Fig {
     this.to = 0;
     this.hd = 0;
     this.pose = 'idle';
+    this.av = this.hv = this.sp0 = this.rozp = this.prze = this.kiw = 0;
+    this.fz = Math.random() * 6.28;
     this.kd = new T.Vector3(0, 0, 1);
     this.kk = 0;
     S.add(this.o);
@@ -240,6 +244,7 @@ class Fig {
   at(x, y, z = 0, r = 0) {
     this.o.position.set(x, y, z);
     this.ang = this.to = r;
+    this.av = 0;
     return this;
   }
   face(x, y) {
@@ -247,7 +252,9 @@ class Fig {
   }
   tick(dt, t, sch) {
     const d = ((((this.to - this.ang + Math.PI) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) - Math.PI;
-    this.ang += d * Math.min(1, dt * 9);
+    // obrót jak na sprężynie: ciało rusza łagodnie i łagodnie hamuje
+    this.av += (d * OBROT * OBROT - 2 * OBROT * this.av) * dt;
+    this.ang += this.av * dt;
     const lie = this.pose == 'lie';
     if (lie) {
       this.o.rotation.order = 'ZYX';
@@ -255,7 +262,7 @@ class Fig {
     } else this.o.rotation.z = this.ang;
     const C = this.cl,
       ap = (a, b, k) => lerp(a, b, Math.min(1, dt * k)),
-      w = (this.w = ap(this.w, this.sp ? 1 : 0, 8)),
+      w = (this.w = ap(this.w, this.sp ? (sch ? 1 : clamp(this.sp / 9, 0.45, 1)) : 0, 7)),
       tw = (this.tw = ap(this.tw, this.say && !this.sp ? 1 : 0, 3.5)),
       tk = (this.tk = ap(this.tk, this.torch ? 1 : 0, 7)),
       W = C.walk;
@@ -293,7 +300,10 @@ class Fig {
     pz[2] += lerp(this.dz[nm], this.dz.walk, sit || one ? 0 : w) * 10;
     B[0].position.set(...pz);
     // spojrzenie: obrót szyi i głowy wokół osi pionowej ciała
-    this.hd = ap(this.hd, this.lk == null ? 0 : clamp(this.lk, -0.95, 0.95), 4);
+    const hc = this.lk == null ? 0 : clamp(this.lk, -0.95, 0.95);
+    this.hv += ((hc - this.hd) * 42 - 13 * this.hv) * dt;
+    this.hd += this.hv * dt;
+    if (!lie && this.pose != 'fall') this.zycie(dt, t, w, tw);
     if (Math.abs(this.hd) > 0.01 && !lie) {
       q3.identity();
       const nk = BI('Neck'),
@@ -314,6 +324,31 @@ class Fig {
     if (this.fl) this.fl.visible = tk > 0.35;
     if (sch || this.sto?.F.length) this.stopy(dt, sch);
     this.cienStop.visible = !sch || sch.k < 0.3;
+  }
+  // drobny ruch, którego nie ma w nagraniu: oddech, przechył w zakręcie, pochylenie przy ruszaniu, kiwanie głową
+  zycie(dt, t, w, tw) {
+    const k = Math.min(1, dt * 5),
+      f = this.fz;
+    this.rozp = lerp(this.rozp, clamp((this.sp - this.sp0) / Math.max(dt, 0.004) / 40, -1, 1), Math.min(1, dt * 6));
+    this.sp0 = this.sp;
+    this.prze = lerp(this.prze, clamp(-this.av * 0.035, -0.09, 0.09) * w, k);
+    const glos = this.say ? USTA.sila : 0;
+    this.kiw = lerp(this.kiw, glos * 0.11 * tw + (this.slucha ? 0.045 * Math.max(0, Math.sin(t * 1.9 + f) * Math.sin(t * 0.43 + f * 2)) : 0), Math.min(1, dt * 8));
+    const odd = Math.sin(t * 1.55 + f),
+      pr = 0.016 * odd * (1 - w * 0.6) + this.rozp * 0.07 + w * 0.02,
+      bok = this.prze + 0.018 * Math.sin(t * 0.37 + f * 3) * (1 - w);
+    this.dokrec('Spine1', pr, bok);
+    this.dokrec('Neck', this.kiw - pr * 0.7, -bok * 0.6);
+  }
+  // obraca kość względem osi ciała: p do przodu, b na bok
+  dokrec(n, p, b) {
+    const j = BI(n),
+      B = this.bn;
+    q3.identity();
+    for (let i = this.par[j]; i >= 0; i = this.par[i]) q3.premultiply(B[i].quaternion);
+    q2.setFromEuler(EU.set(p, b, 0));
+    const pw = q3.clone();
+    B[j].quaternion.premultiply(pw).premultiply(q2).premultiply(pw.invert());
   }
   kill() {
     S.remove(this.o);

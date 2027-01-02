@@ -61,6 +61,7 @@ var slow = 0.016,
   wolno = -60,
   klatka = 0,
   ileFig = 0,
+  najazd = 0,
   tv = 15; // bieżące tempo marszu
 function frame(now) {
   requestAnimationFrame(frame);
@@ -93,7 +94,7 @@ function frame(now) {
       const dx = kx * RT.x - ky * Math.SQRT1_2,
         dy = kx * RT.y + ky * Math.SQRT1_2,
         l = Math.hypot(dx, dy),
-        s = ((tv = lerp(h.sp ? tv : 9, tempo(p.x, p.y, dx, dy), Math.min(1, dt * 9))) * dt) / l;
+        s = ((tv = lerp(h.sp ? tv : 3.5, tempo(p.x, p.y, dx, dy), Math.min(1, dt * 4.5))) * dt) / l;
       for (const [a, b] of [
         [dx, dy],
         [dx, 0],
@@ -112,7 +113,11 @@ function frame(now) {
     }
   }
   if (path.length) {
-    sp = tv = lerp(h.sp ? tv : 9, tempo(p.x, p.y, path[0][0] - p.x, path[0][1] - p.y), Math.min(1, dt * 9));
+    // rusza stopniowo i zwalnia przed celem
+    let zost = Math.hypot(path[0][0] - p.x, path[0][1] - p.y);
+    for (let i = 1; i < path.length && zost < 6; i++) zost += Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]);
+    sp = tv = lerp(h.sp ? tv : 3.5, tempo(p.x, p.y, path[0][0] - p.x, path[0][1] - p.y), Math.min(1, dt * 4.5));
+    sp = Math.min(sp, 3.2 + 14 * Math.sqrt(Math.min(1, zost / 7)));
     let s = (window.FAST ? 900 : sp) * dt;
     while (s > 0 && path.length) {
       const [x, y] = path[0],
@@ -147,13 +152,23 @@ function frame(now) {
   h.tick(dt, tm, sch);
   if (sp && Math.sign(f0) != Math.sign(Math.sin(h.ph))) snd.step(RM.id);
   for (const n of npcs) {
-    if (n.look !== false && !n.f.sp && Math.hypot(p.x - n.f.o.position.x, p.y - n.f.o.position.y) < 20) n.f.face(p.x, p.y);
+    const o = n.f.o.position;
+    n.f.lk = null;
+    n.f.slucha = dlgOn && !n.f.say && Math.hypot(p.x - o.x, p.y - o.y) < 20;
+    if (!n.f.sp && Math.hypot(p.x - o.x, p.y - o.y) < 20) {
+      // najpierw idzie za nim wzrokiem, a całym ciałem odwraca się dopiero przy dużym kącie
+      const a = Math.atan2(p.x - o.x, -(p.y - o.y)),
+        q = Math.atan2(Math.sin(a - n.f.ang), Math.cos(a - n.f.ang));
+      if (Math.abs(q) < 1.9) n.f.lk = q;
+      if (n.look !== false && (Math.abs(q) > 0.8 || (dlgOn && Math.abs(q) > 0.3))) n.f.face(p.x, p.y);
+    }
     n.f.tick(dt, tm);
   }
   // kamera
   const ar = W / Hh,
     base = ar < 0.8 ? 53 : ar < 1.2 ? 84 : 112;
-  vw = lerp(vw, Math.min(base * zoomK * (busy && dlgOn ? 0.86 : 1), RM.W), snap ? 1 : Math.min(1, dt * 4));
+  najazd = busy && dlgOn ? Math.min(1, najazd + dt / 24) : 0; // w rozmowie kamera powoli się zbliża
+  vw = lerp(vw, Math.min(base * zoomK * (busy && dlgOn ? 0.84 - 0.1 * najazd : 1), RM.W), snap ? 1 : Math.min(1, dt * 2.6));
   const hw = vw / 2,
     hh = hw / ar;
   cam.left = -hw;
@@ -162,6 +177,11 @@ function frame(now) {
   cam.bottom = -hh;
   cam.updateProjectionMatrix();
   const t = (focus || p).clone();
+  if (!focus && sp) {
+    // wyprzedza idącego detektywa
+    t.x += Math.sin(h.ang) * sp * 0.22;
+    t.y -= Math.cos(h.ang) * sp * 0.22;
+  }
   t.z += 8;
   const rel = t.sub(RM.c);
   let u = rel.dot(RT) + pan.x,
@@ -171,10 +191,15 @@ function frame(now) {
   u = clamp(u, -mu, mu);
   v = clamp(v, -mv, mv);
   const g = RM.c.clone().addScaledVector(RT, u).addScaledVector(UP, v);
-  look.lerp(g, snap ? 1 : Math.min(1, dt * 4.5));
+  look.lerp(g, snap ? 1 : Math.min(1, dt * (focus ? 2.6 : 3.8)));
   offY = lerp(offY, dlgOn ? -hh * (ar < 0.8 ? 0.34 : 0.26) : 0, snap ? 1 : Math.min(1, dt * 5));
   snap = 0;
-  cam.position.copy(look).addScaledVector(UP, offY).addScaledVector(V, 600);
+  const dr = SPOKOJNIE ? 0 : vw / 112; // kamera jak na ramieniu operatora
+  cam.position
+    .copy(look)
+    .addScaledVector(UP, offY + dr * (0.2 * Math.sin(tm * 0.53 + 1) + 0.09 * Math.sin(tm * 1.27)))
+    .addScaledVector(RT, dr * (0.26 * Math.sin(tm * 0.41) + 0.1 * Math.sin(tm * 1.09 + 2)))
+    .addScaledVector(V, 600);
   // latarka
   const fl = flash ? 1 : 0;
   spot.intensity = lerp(spot.intensity, fl * 430, Math.min(1, dt * 10));
@@ -216,6 +241,13 @@ function frame(now) {
       q = Math.atan2(Math.sin(a), Math.cos(a));
     if (Math.abs(q) < 1.7) h.lk = q;
   }
+  const naKogo = dlgOn && focus ? focus : sp && path.length > 1 ? { x: path[Math.min(3, path.length - 1)][0], y: path[Math.min(3, path.length - 1)][1] } : null;
+  if (naKogo) {
+    // w rozmowie patrzy na rozmówcę, w marszu najpierw głowa skręca tam, dokąd idzie
+    const a = Math.atan2(naKogo.x - p.x, -(naKogo.y - p.y)) - h.ang,
+      q = Math.atan2(Math.sin(a), Math.cos(a));
+    if (Math.abs(q) < 1.9) h.lk = q * (dlgOn ? 1 : 0.7);
+  }
   if (dn && !busy && !dn[3] && pts.size == 1 && performance.now() - dn[2] > 260) {
     const q = [...pts.values()][0];
     if (!(dn[4] > tm)) {
@@ -251,6 +283,7 @@ function frame(now) {
     });
     rain.geometry.attributes.position.needsUpdate = true;
   }
+  if (dlgOn) PORTRET.tik(dt);
   klatka++;
   const okno = !snap && document.querySelector('.scr.on:not(#zoom)');
   if (!okno || klatka % 12 == 0) {
@@ -314,6 +347,7 @@ function frame(now) {
       q.el.classList.toggle('near', q.nr);
     }
 }
+const SPOKOJNIE = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let focus = null,
   dlgOn = 0,
   dark = 0,

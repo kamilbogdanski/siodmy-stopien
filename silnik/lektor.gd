@@ -77,6 +77,11 @@ func mowi() -> bool:
 	return _g.playing or _strona_gra or not _kolejka.is_empty()
 
 
+## Ile sekund trwa już bieżące nagranie, albo -1, gdy nic nie gra. Dla ust na portrecie.
+func sekunda() -> float:
+	return _g.get_playback_position() + AudioServer.get_time_since_last_mix() if _g.playing else -1.0
+
+
 func ucisz() -> void:
 	_kolejka.clear()
 	_podpowiedz = false

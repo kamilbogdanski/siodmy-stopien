@@ -6,7 +6,10 @@ extends CanvasLayer
 const KADRY := {  ## ujęcie: [obraz, drugi obraz, mapa głębi]
 	miasto = ["miasto", "miasto", "miasto_z"], tuby = ["tuby", "tuby", "tuby_z"], budka = ["budka", "budka", "budka_z"],
 	klatka = ["klatka", "ciemno", "klatka_z"], kreda = ["kreda", "kreda", "kreda_z"], biuro = ["biuro", "biuro", "biuro_z"],
-	twarz = ["t_cien", "t_swiatlo", "biuro_z"]}
+	twarz = ["t_cien", "t_swiatlo", "twarz_z"]}
+const ZYCIE := {  ## co żyje w kadrze: dym (skąd x, y, siła, rozchodzenie się), oddech postaci, bąbelki w tubach, pył w świetle
+	miasto = {oddech = 1.3}, tuby = {babelki = 1.0}, budka = {oddech = 1.0}, klatka = {oddech = 1.0, pyl = 1.0}, kreda = {pyl = 1.0},
+	biuro = {oddech = 0.8, dym = Vector4(0.516, 0.37, 1.0, 0.16)}, twarz = {oddech = 1.2, dym = Vector4(0.1, 0.98, 0.7, 0.22)}}
 
 var g: Gra
 var pominiete := false
@@ -139,8 +142,9 @@ func _process(dt: float) -> void:
 func _pokaz(n: String, dlugosc: float, ruch: Callable, mysz := false) -> void:
 	for i in 3:
 		_mat.set_shader_parameter(["a", "b", "z"][i], load("res://grafika/film/%s.webp" % KADRY[n][i]))
-	_mat.set_shader_parameter("twarz", n == "twarz")
-	_glebia = 1.0 if n == "twarz" else 0.38  # mocniejszy efekt głębi rozdwajał przedmioty
+	for c in [["dym", Vector4.ZERO], ["oddech", 0.0], ["babelki", 0.0], ["pyl", 0.0]]:
+		_mat.set_shader_parameter(c[0], ZYCIE[n].get(c[0], c[1]))
+	_glebia = 0.38  # mocniejszy efekt głębi rozdwajał przedmioty
 	_dlugosc = dlugosc
 	_ruch = ruch
 	_z_mysza = mysz

@@ -1,0 +1,254 @@
+{
+ "sofa": {
+  "nazwa": "Old leather sofa model",
+  "uid": "7685aa243cf14c3b9c5c443c62fc3bb1",
+  "lic": "by",
+  "autor": "Pixel",
+  "f": 87688
+ },
+ "sofa2": {
+  "nazwa": "Old Sofa",
+  "uid": "3fe7ed15c42e48b8820792e8cef64f93",
+  "lic": "by",
+  "autor": "glezova",
+  "f": 6894
+ },
+ "chester": {
+  "nazwa": "The Matrix Red Chesterfield Chair",
+  "uid": "1fd13a270f2f44dbbf88fd3d4bcbb816",
+  "lic": "by",
+  "autor": "Rodrigo Villani",
+  "f": 16640
+ },
+ "fotel": {
+  "nazwa": "old_leather_armchair",
+  "uid": "ae47fb3d061045569f1089aaabd840ca",
+  "lic": "by",
+  "autor": "VoGAn",
+  "f": 1928
+ },
+ "fotel2": {
+  "nazwa": "Toska Armchair & Sofa",
+  "uid": "2e62bad1b0f94bdaa84bb09dd26157b5",
+  "lic": "by",
+  "autor": "Nikolay Kudrin",
+  "f": 30152
+ },
+ "maszyna": {
+  "nazwa": "1930s style typewriter - w/o branding",
+  "uid": "1d6009449fe84fd79454c4081eb743bf",
+  "lic": "by",
+  "autor": "Kuba Wójcik",
+  "f": 22411
+ },
+ "telefon": {
+  "nazwa": "Vintage Telephone -  Paramount Classics",
+  "uid": "44a79d5b8dc649189179d3744768c0b8",
+  "lic": "by",
+  "autor": "Lobke Van Gheluwe",
+  "f": 75251
+ },
+ "radio": {
+  "nazwa": "Old Radio asset",
+  "uid": "1964f665e352451484eab70ecffb87d4",
+  "lic": "by",
+  "autor": "Whostea",
+  "f": 6716
+ },
+ "krzeslo": {
+  "nazwa": "Dining Chair",
+  "uid": "05e815d0f2f64647b646e9b71f8ec9ed",
+  "lic": "by",
+  "autor": "soidev",
+  "f": 4864
+ },
+ "krzeslo2": {
+  "nazwa": "Simple Soviet Wooden Chair",
+  "uid": "30861044fa0d4d0b858cdc9eaa843af4",
+  "lic": "by",
+  "autor": "Artem P",
+  "f": 3190
+ },
+ "kartony": {
+  "nazwa": "Old Paper & Cardboard Boxes",
+  "uid": "72a4804f8a4d4de18e59abb60b81c54f",
+  "lic": "by",
+  "autor": "TooManyDemons",
+  "f": 3329
+ },
+ "szafki": {
+  "nazwa": "Filing Cabinets",
+  "uid": "7ef1ca295ff14af2abcbe0ae0168a241",
+  "lic": "by",
+  "autor": "TooManyDemons",
+  "f": 7351
+ },
+ "wieszak": {
+  "nazwa": "Coat Rack",
+  "uid": "72e821fc75d9473183a63d548959693b",
+  "lic": "by",
+  "autor": "Whostea",
+  "f": 5580
+ },
+ "monstera": {
+  "nazwa": "Potted Monstera Deliciosa Mid-Century",
+  "uid": "1ab9bf841df04c07b1819be596327629",
+  "lic": "by",
+  "autor": "Pandurus",
+  "f": 9310
+ },
+ "roslina": {
+  "nazwa": "Potted Plant",
+  "uid": "83986836419445edb3e507b9eb0c786b",
+  "lic": "by",
+  "autor": "laanita",
+  "f": 9350
+ },
+ "fortepian": {
+  "nazwa": "Old Wooden Grand Piano",
+  "uid": "c7c82e2445544191b541f2240ae8c4e7",
+  "lic": "by",
+  "autor": "Mikael H.",
+  "f": 9001
+ },
+ "rower": {
+  "nazwa": "Kid's bicycle",
+  "uid": "82804c107ec44b0e87ce8d6c465e75d6",
+  "lic": "by",
+  "autor": "Led_Astray",
+  "f": 46960
+ },
+ "kosz": {
+  "nazwa": "Trash can",
+  "uid": "576e6bcadb764bb5ad91bf48d93a95a5",
+  "lic": "by",
+  "autor": "Holydust",
+  "f": 1924
+ },
+ "wentyl": {
+  "nazwa": "Retro-style Desk Fan",
+  "uid": "79bb384f2ed545a5ae8c2b9cfa06cd8f",
+  "lic": "by",
+  "autor": "futaba@blender",
+  "f": 20416
+ },
+ "magnetofon": {
+  "nazwa": "Stereophonic tape recorder \"Electronics TA1-003\"",
+  "uid": "f6e9ec5953854dff94176c36b877c519",
+  "lic": "by",
+  "autor": "Osho",
+  "f": 33818
+ },
+ "ksiazki": {
+  "nazwa": "Old Books",
+  "uid": "f92ca232c92648a2aa28fa1ca3f9b907",
+  "lic": "by",
+  "autor": "Zian",
+  "f": 3036
+ },
+ "regal": {
+  "nazwa": "Dusty Old Bookshelf (FREE)",
+  "uid": "6c5ac2547db34c3c81b2e4808b000386",
+  "lic": "by",
+  "autor": "Brandon Westlake",
+  "f": 7616
+ },
+ "biurko": {
+  "nazwa": "Antique wooden desk",
+  "uid": "67cc4558a0e74bb6be61a1af1eb13b66",
+  "lic": "by",
+  "autor": "Lorenzo Drago",
+  "f": 3698
+ },
+ "kuchenka": {
+  "nazwa": "Gas Stove",
+  "uid": "056ccf898f9e49acb6e3e370deabf184",
+  "lic": "by",
+  "autor": "Lyskilde",
+  "f": 2530
+ },
+ "lodowka": {
+  "nazwa": "Old Fridge",
+  "uid": "6b2862c241754f5d81690e8664e41091",
+  "lic": "by",
+  "autor": "sergeilihandristov",
+  "f": 1038
+ },
+ "kredens": {
+  "nazwa": "Book Cabinet (Vintage)",
+  "uid": "aa9a7f23471a4bb6b461d5240c2bf1a7",
+  "lic": "by",
+  "autor": "M.Reslan",
+  "f": 23940
+ },
+ "lampa": {
+  "nazwa": "Bankers Lamp",
+  "uid": "570e3b45fed34efb8b22ca9b5b7eea39",
+  "lic": "by",
+  "autor": "Scar56",
+  "f": 16494
+ },
+ "lozko": {
+  "nazwa": "Old Bed",
+  "uid": "210be84bcb5449f5a9f66a923c8ae307",
+  "lic": "by",
+  "autor": "donnichols",
+  "f": 4900
+ },
+ "popiel": {
+  "nazwa": "Vintage Metal Ashtray",
+  "uid": "e3a5fd374386419680a26a3acaa18728",
+  "lic": "by",
+  "autor": "Mattyew",
+  "f": 7986
+ },
+ "walizka": {
+  "nazwa": "Old Suitcase // Game Ready",
+  "uid": "1c927d3999e643bcaba078f03b7b2ee7",
+  "lic": "by",
+  "autor": "Xlay3D",
+  "f": 2928
+ },
+ "szafa": {
+  "nazwa": "Antique Wardrobe",
+  "uid": "9e194868da754d55afc876127dc8f74b",
+  "lic": "by",
+  "autor": "matejbiskup97",
+  "f": 8372
+ },
+ "kaloryfer": {
+  "nazwa": "Old Radiator",
+  "uid": "8a1a2e0263aa401591c1e87d824a79ef",
+  "lic": "by",
+  "autor": "thethieme",
+  "f": 7534
+ },
+ "lawka": {
+  "nazwa": "Wooden Bench",
+  "uid": "dd5f87e5b8644111b8180515eed4c54e",
+  "lic": "by",
+  "autor": "3DMish",
+  "f": 15576
+ },
+ "zegar": {
+  "nazwa": "1950s Wall Clock",
+  "uid": "9bd21849d1d04837b4a317d1d5ac6a9e",
+  "lic": "by",
+  "autor": "AleixoAlonso",
+  "f": 12440
+ },
+ "smietnik": {
+  "nazwa": "Dumpster (Old and weathered)",
+  "uid": "15e01b41d44f412a842cf393d4eb73ca",
+  "lic": "by",
+  "autor": "thethieme",
+  "f": 2476
+ },
+ "worki": {
+  "nazwa": "Trash bags",
+  "uid": "cd134204748b4e28a9e3494638cc595f",
+  "lic": "by",
+  "autor": "Bohdan Lvov",
+  "f": 6048
+ }
+}

@@ -13,6 +13,7 @@ export const KOD = [
   'silnik/petla.js',
   'silnik/sterowanie.js',
   'postacie/imiona.js',
+  'silnik/portret.js',
   'silnik/rozmowa.js',
   'silnik/ekrany.js',
   'silnik/stan.js',

@@ -15,7 +15,7 @@ N: Nieważne. Niech pan wejdzie, bo ciągnie ze schodów.`);
   },
   npcs: () => [
     { id: 'nadia', ...UKLAD_M14.postacie.nadia, l: 'Nadia', run: nadiaTalk },
-    { id: 'marek', ...UKLAD_M14.postacie.marek, l: 'Marek', run: marekTalk },
+    { id: 'marek', ...UKLAD_M14.postacie.marek, look: false, l: 'Marek', run: marekTalk },
   ],
   hots: [
     {

@@ -1,7 +1,7 @@
-// czy z wejścia da się dojść do każdego punktu w nowych miejscach: node dojscia.mjs <folder gry>
+// czy z wejścia da się dojść do każdego punktu we wszystkich miejscach: node dojscia.mjs <folder gry> [miejsce,miejsce]
 import fs from 'node:fs';
 const R = process.argv[2];
-for (const n of ['komisariat', 'willa', 'sadowa', 'cmentarz']) {
+for (const n of process.argv[3]?.split(',') ?? ['biuro', 'ulica', 'bar', 'schody', 'm14', 'lab', 'komisariat', 'willa', 'sadowa', 'cmentarz']) {
   const U = new Function(fs.readFileSync(`${R}/scenografia/${n}/uklad.js`, 'utf8') + `;return UKLAD_${n.toUpperCase()}`)();
   const N = JSON.parse(fs.readFileSync(`${R}/scenografia/${n}/siatka.json`, 'utf8')).nav, { z: Z, w } = N;
   const near = (x, y) => { let b = 1e9, i = -1; Z.forEach((z, k) => { if (z < 0) return; const d = Math.hypot((k % w) + N.x - x, ((k / w) | 0) + N.y - y); if (d < b) { b = d; i = k; } }); return [b, i]; };

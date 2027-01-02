@@ -46,6 +46,10 @@ for (const n of POSTACIE) {
   A.ch[n] = { ...json(`${d}/model.json`), b: b64(`${d}/model.bin`), c: obraz(`${d}/kolor`), n: obraz(`${d}/faktura`) };
   A.por[n] = obraz(`${d}/portret`);
 }
+const mimika = json('postacie/mimika.json');
+A.mim = {};
+for (const n of POSTACIE) A.mim[n] = { ...mimika[n], a: obraz(`postacie/${n}/mimika`), g: obraz(`postacie/${n}/glebia`) };
+A.usta = json('dzwiek/glosy/usta.json');
 A.anim = json('postacie/ruch.json');
 
 // ostrzejsze tła dla komputerów: te same pliki co w Godocie, wczytywane dopiero po wejściu do wnętrza

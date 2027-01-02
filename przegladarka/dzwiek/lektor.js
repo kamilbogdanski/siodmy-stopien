@@ -111,7 +111,7 @@ const GL = (() => {
       r.forEach((f) => f());
       return;
     }
-    const me = (cur = {});
+    const me = (cur = { w: x.w, k: key(x.w, x.t) });
     main = x.m;
     const done = () => {
       if (cur !== me) return;
@@ -137,6 +137,7 @@ const GL = (() => {
         } catch (e) {}
       };
       s.start();
+      me.t0 = ac.currentTime;
     } catch (e) {
       done();
     }
@@ -177,6 +178,8 @@ const GL = (() => {
       stop();
       add('I', t, 2);
     },
+    // która kwestia leci i od ilu sekund (dla ust na portrecie)
+    teraz: () => (cur?.t0 == null ? null : { w: cur.w, k: cur.k, t: ac.currentTime - cur.t0 }),
     done: () => (!on || (!cur && !q.length) ? Promise.resolve() : new Promise((r) => rs.push(r))),
     set(v) {
       on = v;

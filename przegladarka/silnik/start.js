@@ -24,6 +24,7 @@ $('#start').onclick = () => {
 $('#cont').onclick = () => begin(load());
 window.addEventListener('contextmenu', (e) => e.preventDefault());
 window.GAME = {
+  say,
   menu,
   czolowka,
   film,

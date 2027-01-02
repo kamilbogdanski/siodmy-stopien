@@ -10,7 +10,10 @@ uniform float czas = 0.0;
 uniform float mx = 0.0;
 uniform float k = 0.0;
 uniform float deszcz = 0.0;
-uniform bool twarz = false;
+uniform vec4 dym = vec4(0.0);      // skąd leci (x, y), siła, rozchodzenie się na boki
+uniform float oddech = 0.0;        // bliższe postacie lekko się unoszą
+uniform float babelki = 0.0;       // tuby: bąbelki i kołysanie ciał
+uniform float pyl = 0.0;           // drobiny w świetle
 uniform float zblizenie = 1.0;
 uniform float asp = 1.777;
 uniform float blysk = 0.0;
@@ -32,29 +35,73 @@ float rn(vec2 u, float s, float sp, float w) {
 	return smoothstep(w, 0.0, abs(f.x - 0.2 - 0.6 * h(vec2(cx, cy + 9.0)))) * smoothstep(0.0, 0.2, f.y) * smoothstep(0.75, 0.2, f.y);
 }
 
+float sz(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(h(i), h(i + vec2(1.0, 0.0)), f.x), mix(h(i + vec2(0.0, 1.0)), h(i + vec2(1.0, 1.0)), f.x), f.y);
+}
+
+float fb(vec2 p) {
+	return sz(p) * 0.5 + sz(p * 2.1 + 7.0) * 0.3 + sz(p * 4.3 + 3.0) * 0.2;
+}
+
+float tuba(vec2 q, float x) {
+	return smoothstep(0.072, 0.05, abs(q.x - x)) * smoothstep(0.355, 0.42, q.y) * smoothstep(0.765, 0.70, q.y);
+}
+
+float kula(vec2 p, float s) {
+	vec2 c = floor(p);
+	vec2 f = fract(p) - 0.5 - 0.3 * (vec2(h(c + s), h(c + s + 5.0)) - 0.5);
+	float r = 0.05 + 0.11 * h(c + s + 9.0);
+	if (h(c + s + 2.0) < 0.55) {
+		return 0.0;
+	}
+	return smoothstep(0.05, 0.0, abs(length(f) - r)) * 0.7 + smoothstep(0.06, 0.0, length(f + r * 0.4));
+}
+
 void fragment() {
 	vec2 v = vec2(UV.x, 1.0 - UV.y);
 	vec2 u = kadr.xy + (UV - 0.5) * kadr.zw / zblizenie;
 	float d = 0.5;
 	vec2 q = u;
 	for (int i = 0; i < 7; i++) {
-		d = twarz ? textureLod(a, q, 0.0).a : textureLod(z, q, 0.0).r;
+		d = textureLod(z, q, 0.0).r;
 		q = u - (par + (u - kadr.xy) * (zblizenie - 1.0) * 0.13) * (d - 0.35);
 	}
+	float postac = smoothstep(0.45, 0.8, d) * oddech;
+	q += vec2(0.0007 * sin(czas * 0.5), 0.0021 * sin(czas * 1.45)) * postac;
+	float w_tubie = 0.0;
+	if (babelki > 0.0) {
+		for (int i = 0; i < 3; i++) {
+			float fi = float(i);
+			float m = tuba(q, 0.287 + 0.2133 * fi);
+			w_tubie += m;
+			q += vec2(0.0034 * sin(czas * 0.55 + fi * 2.1 + q.y * 4.0), 0.0042 * sin(czas * 0.42 + fi * 1.7)) * m * babelki;
+		}
+	}
 	q = clamp(q, 0.002, 0.998);
-	vec4 A = textureLod(a, q, 0.0);
-	vec4 B = textureLod(b, q, 0.0);
-	vec3 o;
-	if (twarz) {
-		vec2 w = u + par * 0.4;
-		float sl = smoothstep(-0.35, 0.55, sin(w.y * 62.0 + w.x * 2.0));
-		vec3 bg = mix(vec3(0.05, 0.20, 0.24), vec3(0.30, 0.05, 0.14), smoothstep(0.55, 0.95, w.x)) * sl
-				* smoothstep(0.36, 0.62, w.x) * smoothstep(1.05, 0.8, w.x) * smoothstep(0.05, 0.3, w.y) * smoothstep(0.98, 0.6, w.y) * 0.85
-				+ vec3(0.010, 0.014, 0.018);
-		vec4 m = mix(A, B, mx);
-		o = mix(bg, m.rgb, m.a);
-	} else {
-		o = mix(A.rgb, B.rgb, mx);
+	vec3 o = mix(textureLod(a, q, 0.0).rgb, textureLod(b, q, 0.0).rgb, mx);
+	if (w_tubie > 0.0) {
+		vec2 g = vec2(q.x * 1.777 + 0.004 * sin(q.y * 40.0 + czas), q.y);
+		float s = kula(g * 26.0 + vec2(0.0, czas * 1.9), 1.0) * 0.5 + kula(g * 44.0 + vec2(3.0, czas * 2.6), 4.0) * 0.35;
+		o += s * w_tubie * babelki * vec3(0.30, 0.62, 0.70) * (0.25 + o);
+	}
+	if (dym.z > 0.0) {
+		vec2 r = (q - dym.xy) * vec2(1.777, 1.0);
+		float wys = -r.y;
+		float sr = (sz(vec2(wys * 5.0 - czas * 0.45, 1.0)) - 0.5) * max(wys, 0.0) * 1.1;
+		float sze = 0.006 + max(wys, 0.0) * dym.w;
+		float m = exp(-pow((r.x - sr) / sze, 2.0)) * smoothstep(0.0, 0.02, wys) * smoothstep(0.62, 0.08, wys);
+		float n = 1.0 - abs(2.0 * fb(vec2(r.x * 11.0 + wys * 2.0, wys * 6.0 - czas * 0.38)) - 1.0);
+		o = mix(o, vec3(0.40, 0.50, 0.54), m * n * n * n * dym.z * 0.75);
+	}
+	if (pyl > 0.0) {
+		vec2 g = q * vec2(1.777, 1.0) * 17.0 + vec2(czas * 0.11 + 0.3 * sin(czas * 0.3), czas * 0.07);
+		vec2 c = floor(g);
+		vec2 f = fract(g) - 0.2 - 0.6 * vec2(h(c), h(c + 4.0));
+		float s = smoothstep(0.055, 0.0, length(f)) * step(0.5, h(c + 8.0)) * (0.5 + 0.5 * sin(czas * 0.9 + 40.0 * h(c + 2.0)));
+		o += s * pyl * (o * 1.6 + 0.03);
 	}
 	o *= k;
 	if (deszcz > 0.0) {

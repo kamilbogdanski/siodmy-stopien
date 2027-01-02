@@ -48,6 +48,7 @@ var _szer := 11.2
 var _srodek := Vector3.ZERO
 var _podniesienie := 0.0
 var _od_razu := true
+var _najazd := 0.0          ## w rozmowie kamera powoli się zbliża
 var _nacisk: Variant = null  ## [pozycja, czas, czy przeciąganie, czy prowadzenie]
 var _znak := 0.0
 var _sredni := 0.016
@@ -312,7 +313,14 @@ func _po_drodze(dt: float) -> float:
 	if _droga.is_empty():
 		return 0.0
 	_zmien_tempo(_droga[0] - bohater.position, dt)
-	var s := _tempo * dt * (60.0 if Stan.szybko else 1.0)
+	# zwalnia przed celem
+	var zostalo := Vector2(_droga[0].x - bohater.position.x, _droga[0].z - bohater.position.z).length()
+	for i in range(1, _droga.size()):
+		if zostalo > 0.6:
+			break
+		zostalo += Vector2(_droga[i].x - _droga[i - 1].x, _droga[i].z - _droga[i - 1].z).length()
+	var v_teraz := minf(_tempo, 0.32 + 1.4 * sqrt(minf(1.0, zostalo / 0.7)))
+	var s := v_teraz * dt * (60.0 if Stan.szybko else 1.0)
 	while s > 0.0 and not _droga.is_empty():
 		var c := _droga[0]
 		var d := Vector2(c.x - bohater.position.x, c.z - bohater.position.z)
@@ -330,12 +338,12 @@ func _po_drodze(dt: float) -> float:
 		var f := _po_dojsciu
 		_po_dojsciu = Callable()
 		f.call()
-	return _tempo
+	return v_teraz
 
 
 func _zmien_tempo(kierunek: Vector3, dt: float) -> void:
 	var cel := wnetrze.schody.tempo(bohater.position, kierunek, SZYBKOSC)
-	_tempo = lerpf(_tempo if bohater.predkosc > 0.0 else 0.9, cel, minf(1.0, dt * 9.0))
+	_tempo = lerpf(_tempo if bohater.predkosc > 0.0 else 0.35, cel, minf(1.0, dt * 4.5))
 
 
 # ── klatka ───────────────────────────────────────────────────────────────
@@ -364,8 +372,7 @@ func _process(delta: float) -> void:
 	if bohater.tik(dt, wnetrze):
 		Dzwiek.krok(Stan.pokoj)
 	for o: Postac in osoby.values():
-		if o.wpatrzony and o.position.distance_to(bohater.position) < 2.0:
-			o.patrz_na(bohater.position)
+		_sledz(o)
 		o.tik(dt, wnetrze)
 	wnetrze.tik(dt, ciemno)
 	wnetrze.cienie([bohater] + osoby.values())
@@ -379,13 +386,43 @@ func _process(delta: float) -> void:
 	znacznik.material_override.set_shader_parameter("widac", minf(0.9, _znak * 2.0))
 
 
+## Najpierw idzie za detektywem wzrokiem, a całym ciałem odwraca się dopiero przy dużym kącie.
+func _sledz(o: Postac) -> void:
+	o.spojrzenie = NAN
+	o.slucha = false
+	o.glos = ui.sila_glosu()
+	if o.position.distance_to(bohater.position) > 2.0:
+		return
+	o.slucha = ui.rozmowa_otwarta and not o.mowi
+	var k := _kat_do(o, bohater.position)
+	if absf(k) < 1.9:
+		o.spojrzenie = k
+	if o.wpatrzony and (absf(k) > 0.8 or (ui.rozmowa_otwarta and absf(k) > 0.3)):
+		o.patrz_na(bohater.position)
+
+
+func _kat_do(o: Postac, p: Vector3) -> float:
+	return wrapf(atan2(p.x - o.position.x, p.z - o.position.z) - o.kat, -PI, PI)
+
+
 func _spojrz(v: float) -> void:
+	bohater.glos = ui.sila_glosu()
 	bohater.spojrzenie = NAN
 	if najblizszy and v == 0.0 and zajety == 0:
 		var q := _miejsce(najblizszy) - bohater.position
 		var k := wrapf(atan2(q.x, q.z) - bohater.kat, -PI, PI)
 		if absf(k) < 1.7:
 			bohater.spojrzenie = k
+	# w rozmowie patrzy na rozmówcę, w marszu najpierw głowa skręca tam, dokąd idzie
+	var cel: Variant = null
+	if ui.rozmowa_otwarta and is_instance_valid(skupienie) and skupienie is Node3D:
+		cel = skupienie.position
+	elif v > 0.0 and _droga.size() > 1:
+		cel = _droga[mini(3, _droga.size() - 1)]
+	if cel != null and cel.distance_to(bohater.position) > 0.1:
+		var k := _kat_do(bohater, cel)
+		if absf(k) < 1.9:
+			bohater.spojrzenie = k * (1.0 if ui.rozmowa_otwarta else 0.7)
 
 
 func _kamera(dt: float) -> void:
@@ -394,22 +431,28 @@ func _kamera(dt: float) -> void:
 	var baza := 5.3 if ar < 0.8 else 8.4 if ar < 1.2 else 11.2
 	var r := wnetrze.rozmiar
 	var rozmowa := zajety > 0 and ui.rozmowa_otwarta
-	_szer = lerpf(_szer, minf(baza * _zblizenie * (0.86 if rozmowa else 1.0), minf(r.x, r.y * ar)), 1.0 if _od_razu else minf(1.0, dt * 4.0))
+	_najazd = minf(1.0, _najazd + dt / 24.0) if rozmowa else 0.0
+	_szer = lerpf(_szer, minf(baza * _zblizenie * (0.84 - 0.1 * _najazd if rozmowa else 1.0), minf(r.x, r.y * ar)), 1.0 if _od_razu else minf(1.0, dt * 2.6))
 	var wys := _szer / ar
 	var t: Vector3 = bohater.position
 	if is_instance_valid(skupienie) and skupienie is Node3D:
 		t = skupienie.position
 	elif skupienie is Vector3:
 		t = skupienie
+	elif bohater.predkosc > 0.0:
+		t += bohater.przod() * bohater.predkosc * 0.22   # wyprzedza idącego detektywa
 	var w := t + Vector3(0, 0.8, 0) - wnetrze.srodek
 	var m := Vector2(maxf(0, r.x - _szer), maxf(0, r.y - wys)) / 2.0
 	var u := clampf(w.dot(PRAWO) + _przesuniecie.x, -m.x, m.x)
 	var g := clampf(w.dot(_gora) + _przesuniecie.y, -m.y, m.y)
-	_srodek = _srodek.lerp(wnetrze.srodek + PRAWO * u + _gora * g, 1.0 if _od_razu else minf(1.0, dt * 4.5))
+	_srodek = _srodek.lerp(wnetrze.srodek + PRAWO * u + _gora * g, 1.0 if _od_razu else minf(1.0, dt * (2.6 if skupienie != null else 3.8)))
 	_podniesienie = lerpf(_podniesienie, -wys / 2.0 * 0.26 if ui.rozmowa_otwarta else 0.0, 1.0 if _od_razu else minf(1.0, dt * 5.0))
 	_od_razu = false
 	kamera.size = _szer
-	kamera.position = _srodek + _gora * _podniesienie + WSTECZ * 50.0
+	# kamera jak na ramieniu operatora
+	var dr := _szer / 112.0
+	var drga := PRAWO * dr * (0.26 * sin(_czas * 0.41) + 0.1 * sin(_czas * 1.09 + 2.0)) + _gora * dr * (0.2 * sin(_czas * 0.53 + 1.0) + 0.09 * sin(_czas * 1.27))
+	kamera.position = _srodek + _gora * _podniesienie + WSTECZ * 50.0 + drga
 
 
 ## Światło i snop są przypięte do latarki w dłoni, a celują tam, gdzie patrzy detektyw.

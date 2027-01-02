@@ -27,7 +27,7 @@ var _miejsce: Label
 var _cel: Label
 var _menu: HBoxContainer
 var _dlg: Control
-var _portret: TextureRect
+var _portret: Portret
 var _kto: Label
 var _tekst: Label
 var _wybory: VBoxContainer
@@ -293,7 +293,10 @@ func _zbuduj_rozmowe() -> void:
 	tlo.anchor_right = 1.0
 	tlo.anchor_bottom = 1.0
 	_dlg.add_child(tlo)
-	_portret = _obraz(null, TextureRect.STRETCH_KEEP_ASPECT)
+	_portret = Portret.new()
+	_portret.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_portret.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT
+	_portret.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_portret.material = _shader("portret")
 	_portret.anchor_left = 1.0
 	_portret.anchor_right = 1.0
@@ -414,7 +417,10 @@ func powiedz(kto: String, tekst: String, zostaw := false) -> void:
 	_kto.text = gl[0]
 	_portret.visible = gl[1] != ""
 	if gl[1] != "":
-		_portret.texture = load("res://postacie/%s/portret.webp" % gl[1])
+		_portret.pokaz(gl[1])
+		_portret.mow(kto, tekst)
+	else:
+		_portret.schowaj()
 	_tekst.add_theme_font_override("font", czcionki["literata_kursywa" if kto == "-" else "literata"])
 	_tekst.add_theme_color_override("font_color", Color("d9ceb8") if kto == "-" else KREM)
 	_tekst.text = tekst
@@ -445,6 +451,11 @@ func powiedz(kto: String, tekst: String, zostaw := false) -> void:
 		await dalej
 		_schowaj_wybory()
 	g.blokuj(false)
+
+
+## Siła głosu osoby, która teraz mówi, od 0 do 1.
+func sila_glosu() -> float:
+	return _portret.sila if rozmowa_otwarta else 0.0
 
 
 func zamknij_rozmowe() -> void:
